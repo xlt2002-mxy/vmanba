@@ -163,6 +163,14 @@ python -m vmlcp.cli benchmark --data data/pilot --checkpoint runs/v1/best.pt --o
   与 `any_angle_points(...)`（任意坐标 A*/Dijkstra/any-angle）。
 随机离中心线段与多点任意端点测试中，成本、展开数、路径长度与原仓库逐位一致；
 该兼容层尚未接入训练标签与 `guided()` 主流程（训练/引导仍用像元中心 8 邻域）。
+
+已同时在本地原仓库克隆（`_external/GIS_original`，分支 `vmamba-adapter`，提交 `982bdbb`，未推送）
+加入可选适配器 `adaptive_lcp/core/solver/vmlcp_solver.py`（solver 名 `vmamba`）：
+复用原仓库 8 邻域边权表按模型概率重加权并配 b2 粗势，输出原 `PathResult`/`segment_cost` 口径，
+QGIS 对话框新增「VMamba 引导（近似）」、自带 5 项测试与 `scripts/compare_vmlcp.py`。
+对照详情与限制见 `接入原GIS仓库_VMLCP适配器_2026-12-20.md`：适配器在 100 个测试窗口上复现
+gap 0.968%/max 9.753%、展开 2861，但相对原仓库优化过的 Dijkstra 仅 1.32×，且慢于无模型的
+b2 粗势 A*（14.35 ms 精确 vs 18.74 ms 近似）；全图 334×334（factor=3）gap 均值 3.68%、最大 10.87%。
 搜索/标签/验证已共享同一边成本（search.neighbors/graph）；有向图反向标签使用转置图。
 若方向性成本可能低于当前单位成本下界，应重新证明启发式合法性或使用零启发式。
 不要把模型概率写回原始成本。
