@@ -149,7 +149,13 @@ python -m vmlcp.cli benchmark --data data/pilot --checkpoint runs/v1/best.pt --o
 八邻域，边权=(两端成本均值)×实际距离，禁止障碍切角，零值/NoData 禁行；
 原仓库 real/cost.tif 与本项目 cost.tif 相同，5 组 cases.json 的 Dijkstra/A*
 总成本与展开数逐位一致（experiments/verify_original_cost_rule.py）。
-仍未实现：离像元中心端点的 enter/tail 直线段、方向模型、任意角度路径。
+任意世界坐标端点已补齐为独立兼容层：
+- `vmlcp/segment_cost.py`：`segment_cost`/`line_of_sight`/`DirectionModel`（原仓库线积分口径，
+  含离像元中心点的 enter/tail 直线段）；
+- `vmlcp/point_search.py`：`solve_points(cost, affine, entries, exits, direction_model=None, astar=True)`
+  与 `any_angle_points(...)`（任意坐标 A*/Dijkstra/any-angle）。
+随机离中心线段与多点任意端点测试中，成本、展开数、路径长度与原仓库逐位一致；
+该兼容层尚未接入训练标签与 `guided()` 主流程（训练/引导仍用像元中心 8 邻域）。
 搜索/标签/验证已共享同一边成本（search.neighbors/graph）；有向图反向标签使用转置图。
 若方向性成本可能低于当前单位成本下界，应重新证明启发式合法性或使用零启发式。
 不要把模型概率写回原始成本。
