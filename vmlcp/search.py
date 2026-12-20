@@ -36,13 +36,18 @@ def label(g,shape,s,t,delta=.05):
     y=np.isfinite(ds)&np.isfinite(dt)&(ds+dt<=optimum*(1+delta)+1e-8)
     return y.reshape(shape).astype(np.uint8),float(optimum)
 
+def _min_finite(c):
+    """Smallest finite cost, ignoring NaN/inf obstacles; 0.0 if none."""
+    f=c[np.isfinite(c)]
+    return float(f.min()) if f.size else 0.0
+
 def solve(c,s,t,dx=1.,dy=1.,mask=None,astar=False,incumbent=None):
     # Sparse state: memory proportional to explored cells, not full edge table.
     h,w=c.shape
     for r,k in (s,t):
         if not (0<=r<h and 0<=k<w and np.isfinite(c[r,k])): return None
         if mask is not None and not mask[r,k]: return None
-    mincost=float(np.min(c)) if astar else 0.
+    mincost=_min_finite(c) if astar else 0.
     def heuristic(r,k): return mincost*math.hypot((r-t[0])*dy,(k-t[1])*dx)
     si=s[0]*w+s[1]; ti=t[0]*w+t[1]
     dist={si:0.}; parent={}; q=[(heuristic(*s),0.,si)]; expanded=0
@@ -76,7 +81,7 @@ def verify(c,s,t,dx,dy,upper,eps=0.):
     h,w=c.shape
     for r,k in (s,t):
         if not (0<=r<h and 0<=k<w and np.isfinite(c[r,k])): return None
-    mincost=float(np.min(c))
+    mincost=_min_finite(c)
     bound=upper/(1+eps) if eps>0 else upper
     def heuristic(r,k): return mincost*math.hypot((r-t[0])*dy,(k-t[1])*dx)
     si=s[0]*w+s[1]; ti=t[0]*w+t[1]
