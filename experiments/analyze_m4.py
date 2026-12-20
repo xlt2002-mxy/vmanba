@@ -1,4 +1,5 @@
 """Aggregate M4 regression CSV files across groups and seeds."""
+import argparse
 import csv
 from collections import defaultdict
 from pathlib import Path
@@ -51,6 +52,10 @@ def per_seed(path):
 
 
 def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--base", default="runs/v3_m4")
+    args = p.parse_args()
+    BASE = ROOT / args.base
     per = {}
     for g in GROUPS:
         for s in SEEDS:

@@ -82,13 +82,12 @@ augmentation_smoke/ 为上传 cost.tif 上的实际测试：
 ## 项目定位
 可复现实验原型，不是已完成科研结论，也不是原 GitHub 仓库的直接补丁。
 模型为自行实现的轻量四方向选择性状态空间扫描（SS2D）编码器与卷积解码器，
-并非官方 VMamba-Tiny 或官方预训练权重。默认且所有报告结果均使用纯 PyTorch
-参考实现 `reference_scan`（CPU/CUDA 相同，O(L log L) 工作量）；`mamba_ssm`
-融合算子为显式 opt-in（`VMLCP(..., use_fused=True)`），当前环境未安装也未验证，
-缺少依赖会直接报错而非静默回退。若后续安装，须先在 GPU 上以相同输入验证与
-`reference_scan` 的数值一致性（已有桩测试 `tests/test_fused_scan_contract.py`），
-并保持训练/推理使用同一后端；checkpoint 记录 `scan_backend` 字段。
-不能宣称与官方融合算子等速。
+并非官方 VMamba-Tiny 或官方预训练权重。默认构造仍为纯 PyTorch `reference_scan`
+（向后兼容）；2026-12-20 环境已安装 `mamba_ssm`/`triton` 并通过 GPU 一致性验证，
+E0–E5 × 3 seeds 共 18 个结果已全部用融合后端（`use_fused=True`）重训并重跑 M4
+（见 `GPU融合算子验证与E5重跑_2026-12-20.md`、`融合后端全量重跑_E0-E5_M4_2026-12-20.md`）。
+融合算子须显式 `use_fused=True` 启用，缺依赖报错；训练与推理必须同一后端，
+checkpoint 记录 `scan_backend`。
 
 ## 安装
 Python 3.10+，推荐独立虚拟环境。安装适合硬件的 PyTorch 后执行：
