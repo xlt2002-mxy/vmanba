@@ -44,7 +44,7 @@ def train(a):
         row={'epoch':i+1,**{'train_'+k:v for k,v in tr.items()},**{'val_'+k:v for k,v in va.items()}}
         history.append(row); print(row)
         if va['loss']<best:
-            best=va['loss']; torch.save(dict(model=model.state_dict(),width=a.width,state=a.state,scale=meta['scale'],seed=a.seed),out/'best.pt')
+            best=va['loss']; torch.save(dict(model=model.state_dict(),width=a.width,state=a.state,scale=meta['scale'],seed=a.seed,use_fused=model.use_fused,scan_backend='fused' if model.use_fused else 'reference'),out/'best.pt')
     with (out/'history.csv').open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=history[0]); w.writeheader(); w.writerows(history)
     model.load_state_dict(torch.load(out/'best.pt',map_location=device,weights_only=True)['model'])
@@ -53,7 +53,7 @@ def train(a):
 
 def load(path,device):
     ck=torch.load(path,map_location=device,weights_only=True)
-    model=VMLCP(ck['width'],ck['state']).to(device); model.load_state_dict(ck['model']); model.eval()
+    model=VMLCP(ck['width'],ck['state'],use_fused=ck.get('use_fused',False)).to(device); model.load_state_dict(ck['model']); model.eval()
     return model,ck['scale']
 
 def predict(c,s,t,model,scale,device,max_dim=128):

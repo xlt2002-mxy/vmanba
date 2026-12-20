@@ -21,8 +21,11 @@ def reference_scan(u,dt,A,B,C,D):
     return (b*C[:,None,:,:]).sum(2)+D[None,:,None]*u
 
 class SS2D(nn.Module):
-    def __init__(self,d,n=8):
+    def __init__(self,d,n=8,use_fused=False):
         super().__init__()
+        self.use_fused=bool(use_fused)
+        if self.use_fused and selective_scan_fn is None:
+            raise RuntimeError("use_fused=True requires mamba_ssm with CUDA kernels; install it and run the GPU parity test first")
         self.d=d; self.n=n
         self.in_proj=nn.Conv2d(d,2*d,1)
         self.dw=nn.Conv2d(d,d,3,padding=1,groups=d)
@@ -41,8 +44,8 @@ class SS2D(nn.Module):
             dt,B,C=self.params[k](v).split([d,self.n,self.n],1)
             dt=F.softplus(dt.float()-3); A=-self.A_log[k].float().exp()
             v=v.float().contiguous(); B=B.float().contiguous(); C=C.float().contiguous()
-            if v.is_cuda and selective_scan_fn is not None:
-                o=selective_scan_fn(v,dt.contiguous(),A,B,C,self.D[k].float())
+            if self.use_fused:
+                o=selective_scan_fn(v,dt.contiguous(),A,B,C,self.D[k].float(),delta_softplus=False)
             else:
                 o=reference_scan(v,dt,A,B,C,self.D[k].float())
             if k%2: o=o.flip(-1)
@@ -53,21 +56,24 @@ class SS2D(nn.Module):
         return self.out(self.norm(y.to(z.dtype))*F.silu(z))
 
 class VSS(nn.Module):
-    def __init__(self,d,n):
-        super().__init__(); self.norm=nn.GroupNorm(1,d); self.ssm=SS2D(d,n)
+    def __init__(self,d,n,use_fused=False):
+        super().__init__(); self.norm=nn.GroupNorm(1,d); self.ssm=SS2D(d,n,use_fused)
         self.ff=nn.Sequential(nn.GroupNorm(1,d),nn.Conv2d(d,2*d,1),nn.GELU(),nn.Conv2d(2*d,d,1))
     def forward(self,x):
         x=x+self.ssm(self.norm(x)); return x+self.ff(x)
 
 class VMLCP(nn.Module):
     # Lightweight VMamba-style encoder-decoder, not official pretrained VMamba.
-    def __init__(self,width=24,state=8):
+    # Default scan backend is the tested pure-PyTorch reference_scan; fused
+    # mamba_ssm kernels are opt-in only (see SS2D).
+    def __init__(self,width=24,state=8,use_fused=False):
         super().__init__()
+        self.use_fused=bool(use_fused)
         self.local=nn.Sequential(nn.Conv2d(7,width,3,padding=1),nn.GELU())
         self.patch=nn.Conv2d(width,width,4,stride=4)
-        self.enc=VSS(width,state)
+        self.enc=VSS(width,state,self.use_fused)
         self.down=nn.Conv2d(width,2*width,2,stride=2)
-        self.deep=VSS(2*width,state)
+        self.deep=VSS(2*width,state,self.use_fused)
         self.fuse=nn.Sequential(nn.Conv2d(3*width,width,3,padding=1),nn.GELU())
         self.head=nn.Sequential(nn.Conv2d(2*width,width,3,padding=1),nn.GELU(),nn.Conv2d(width,1,1))
     def forward(self,x):

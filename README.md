@@ -82,9 +82,13 @@ augmentation_smoke/ 为上传 cost.tif 上的实际测试：
 ## 项目定位
 可复现实验原型，不是已完成科研结论，也不是原 GitHub 仓库的直接补丁。
 模型为自行实现的轻量四方向选择性状态空间扫描（SS2D）编码器与卷积解码器，
-并非官方 VMamba-Tiny 或官方预训练权重。CPU 使用可微并行前缀扫描，CUDA
-可选安装与 PyTorch/CUDA 兼容的 mamba-ssm 以使用融合算子；未测试 CUDA。
-CPU 参考实现的工作量为 O(L log L)，不能宣称与官方融合算子等速。
+并非官方 VMamba-Tiny 或官方预训练权重。默认且所有报告结果均使用纯 PyTorch
+参考实现 `reference_scan`（CPU/CUDA 相同，O(L log L) 工作量）；`mamba_ssm`
+融合算子为显式 opt-in（`VMLCP(..., use_fused=True)`），当前环境未安装也未验证，
+缺少依赖会直接报错而非静默回退。若后续安装，须先在 GPU 上以相同输入验证与
+`reference_scan` 的数值一致性（已有桩测试 `tests/test_fused_scan_contract.py`），
+并保持训练/推理使用同一后端；checkpoint 记录 `scan_backend` 字段。
+不能宣称与官方融合算子等速。
 
 ## 安装
 Python 3.10+，推荐独立虚拟环境。安装适合硬件的 PyTorch 后执行：
