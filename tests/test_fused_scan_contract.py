@@ -69,3 +69,26 @@ def test_checkpoint_records_scan_backend(tmp_path, monkeypatch):
     torch.save(dict(model=ref.state_dict(), width=4, state=2, scale=96.0, seed=42), old_path)
     model, scale = load(old_path, torch.device("cpu"))
     assert model.use_fused is False and scale == 96.0
+
+
+def test_load_can_override_old_checkpoint_to_fused(tmp_path, monkeypatch):
+    """An old reference checkpoint can be forced onto fused backend (with stub)."""
+    from vmlcp.cli import load
+
+    calls = []
+
+    def stub(u, delta, A, B, C, D=None, delta_softplus=False):
+        calls.append(u.shape[-1])
+        return reference_scan(u, delta, A, B, C, D)
+
+    monkeypatch.setattr(M, "selective_scan_fn", stub)
+    torch.manual_seed(0)
+    ref = VMLCP(width=4, state=2)
+    path = tmp_path / "ref.pt"
+    torch.save(dict(model=ref.state_dict(), width=4, state=2, scale=96.0, seed=42), path)
+    fused, scale = load(path, torch.device("cpu"), use_fused=True)
+    assert fused.use_fused is True and scale == 96.0
+    x = torch.randn(1, 7, 16, 16)
+    with torch.no_grad():
+        assert torch.allclose(ref(x), fused(x), atol=1e-6)
+    assert calls == [16, 16, 16, 16, 4, 4, 4, 4]

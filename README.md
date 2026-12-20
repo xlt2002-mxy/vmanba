@@ -125,6 +125,10 @@ python -m vmlcp.cli train --data data/pilot --out runs/v1 --epochs 50 --batch 4 
 输出 best.pt、history.csv、test_metrics.json；按验证损失选最优模型，
 测试集仅在训练结束后评估。损失为加权 BCE、Dice、障碍惩罚，排除 batch 填充。
 参考扫描在大尺寸输入上可能消耗大量内存，建议先使用小窗口和小 batch。
+安装 mamba_ssm/triton 后可在 train 加 `--use-fused` 启用融合扫描（默认关闭）；
+启用前须先通过 GPU 数值一致性检查（参考 E5/seed42 验证：微基准 max_abs 1.9e-6、
+模型概率 max_abs 5.2e-4、推理 5.47→2.05 ms），且训练与推理必须使用同一后端，
+best.pt 会记录 `use_fused` / `scan_backend`。
 
 ## 推理及 QGIS
 起终点为原始栅格的零基行列索引（row col），不是经纬度。

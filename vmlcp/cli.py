@@ -36,7 +36,7 @@ def train(a):
     folder=Path(a.data); out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
     meta=json.loads((folder/'manifest.json').read_text())
     loaders={k:DataLoader(Samples(folder/k,online=(k=='train' and a.online_geometry)),batch_size=a.batch,shuffle=k=='train',collate_fn=collate) for k in ('train','val','test')}
-    model=VMLCP(a.width,a.state).to(device); opt=torch.optim.AdamW(model.parameters(),lr=a.lr)
+    model=VMLCP(a.width,a.state,use_fused=getattr(a,'use_fused',False)).to(device); opt=torch.optim.AdamW(model.parameters(),lr=a.lr)
     scheduler=torch.optim.lr_scheduler.CosineAnnealingLR(opt,a.epochs)
     best=float('inf'); history=[]
     for i in range(a.epochs):
@@ -51,9 +51,10 @@ def train(a):
     test=epoch(model,loaders['test'],device)
     (out/'test_metrics.json').write_text(json.dumps(test,indent=2)); print('test',test)
 
-def load(path,device):
+def load(path,device,use_fused=None):
     ck=torch.load(path,map_location=device,weights_only=True)
-    model=VMLCP(ck['width'],ck['state'],use_fused=ck.get('use_fused',False)).to(device); model.load_state_dict(ck['model']); model.eval()
+    backend=ck.get('use_fused',False) if use_fused is None else bool(use_fused)
+    model=VMLCP(ck['width'],ck['state'],use_fused=backend).to(device); model.load_state_dict(ck['model']); model.eval()
     return model,ck['scale']
 
 def predict(c,s,t,model,scale,device,max_dim=128):
@@ -158,7 +159,7 @@ def main():
     q.add_argument('--factors',type=int,nargs='+',default=[1,2,4]); q.add_argument('--delta',type=float,default=.05); q.add_argument('--seed',type=int,default=42)
     q=sub.add_parser('train'); q.add_argument('--data',required=True); q.add_argument('--out',required=True)
     q.add_argument('--epochs',type=int,default=50); q.add_argument('--batch',type=int,default=4); q.add_argument('--width',type=int,default=24)
-    q.add_argument('--online-geometry',action='store_true'); q.add_argument('--state',type=int,default=8); q.add_argument('--lr',type=float,default=1e-4); q.add_argument('--seed',type=int,default=42)
+    q.add_argument('--online-geometry',action='store_true'); q.add_argument('--use-fused',action='store_true'); q.add_argument('--state',type=int,default=8); q.add_argument('--lr',type=float,default=1e-4); q.add_argument('--seed',type=int,default=42)
     for name in ['infer','benchmark']:
         q=sub.add_parser(name); q.add_argument('--checkpoint',required=True); q.add_argument('--out',required=True); q.add_argument('--max-dim',type=int,default=128)
         if name=='infer':
