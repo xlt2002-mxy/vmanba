@@ -1,0 +1,2 @@
+epoch,train_loss,train_dice,train_recall,train_iou,val_loss,val_dice,val_recall,val_iou
+1,0.7756598949432373,0.0,0.0,0.0,0.734441339969635,0.0,0.0,0.0

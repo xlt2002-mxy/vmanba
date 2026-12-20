@@ -1,0 +1,168 @@
+# VM-LCP V2 — 数据增强与消融实验
+
+本版在 V1 基础上新增完整离线增强、可选在线 D4、自动重算标签、数据审计、
+E0–E5 消融训练和多随机种子汇总。原有 prepare/train/infer/benchmark 仍可使用。
+
+## 快速开始
+将原始 cost.tif 放在解压后的项目根目录。Python 3.10+。
+```
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+### 1. 先制作小规模实验数据
+```
+python -m vmlcp.ablation prepare --raster cost.tif --out data/ablation --n 1000 --patches 64 128 256 --factors 1 2 4 --data-seed 42
+```
+默认生成 E0–E5。每组1000个训练任务、200验证、200测试。
+先生成共享真实任务，然后对相同的基础任务集合进行不同增强。
+每组训练数量固定，不是将增强样本额外追加到基线上。
+同一基础任务的窗口、端点、聚合倍数保持匹配；几何变换同步改变端点。
+合成地图保留任务尺寸和端点索引，但不保留原地图地理意义。
+所有组的验证与测试文件逐字节相同，并通过 SHA256 校验。
+原图划分为不重叠象限；不代表独立地理区域，尚无空间缓冲带。
+当前334像元影像的最大窗口为167像元。
+
+### 2. 只生成完整增强组（正式训练数据）
+```
+python -m vmlcp.ablation prepare --raster cost.tif --out data/full --n 20000 --groups E4 --patches 64 128 256 --factors 1 2 4
+python -m vmlcp.audit --data data/full/E4 --limit 100
+python -m vmlcp.cli train --data data/full/E4 --out runs/full --epochs 50 --batch 4 --device cuda
+```
+无GPU时使用 --device cpu。先小规模测试显存、磁盘和生成时间。
+20000任务并未预先生成或附带。每组另有4000验证和4000测试样本。
+若仅有一张地图，样本之间仍有空间相关性。
+
+### 3. 消融实验
+```
+python -m vmlcp.ablation run --data data/ablation --out runs/ablation --seeds 42 43 44 --epochs 50 --batch 4 --device cuda
+```
+默认训练全部六组，每组三个模型随机种子，共18次训练。
+可通过 --groups E0 E4 分批运行；每次使用相同的其他参数。
+输出 per_seed.csv、summary.csv（按种子均值及样本标准差）及各组模型、
+训练曲线、测试指标、路径规划 benchmark.csv、run_config.json。
+已完成的运行目录不允许覆盖。中断后可移走不完整的 seed 目录，
+再用 --groups 和 --seeds 选择尚未完成的组合。汇总：
+```
+python -m vmlcp.ablation summarize --out runs/ablation
+```
+测试样本默认最多100个用于路径基准，全部用于模型测试指标。
+可用 --limit 调整。运行时间包含推理和搜索，但不含模型加载及文件读取。
+训练步数、任务数量、网络配置、训练种子、真实验证/测试集保持一致。
+数据随机种子默认固定42；如需研究数据采样不确定性，应另建数据集并重复。
+组间是累积混合策略，新增增强会重新分配已有比例，不能解释为单因素独立因果效应。
+E4 比例为原始25%、几何25%、空间扰动25%、结构15%、合成10%；
+E1–E3 对所包含类别按上述权重重新归一化，E5 全合成。
+
+### 4. 增强规则
+- D4：90/180/270度旋转和镜像，要求正方形像元、各向同性标量成本。
+- 空间扰动：高斯平滑随机场乘性噪声，--strength 默认0.15，--sigma 默认8像元。
+- 结构：随机障碍、高成本区域、低成本带、带缺口的障碍墙。
+- 合成：多尺度随机场与随机障碍；不是真实地理影像。
+- 原始 NoData 在非合成增强中保持不可通行（几何变换同步移动）。
+- 每个离线样本均在增强后的原始分辨率重算双向 Dijkstra 标签，
+  然后重新聚合七通道特征和标签。不可达时最多重试40次，失败显式报错。
+- augmentation.jsonl 记录增强类型、参数、基础任务、尝试次数和参考成本。
+  随机场由固定数据种子及任务编号重建。
+- 可选 --online-geometry 用于普通 train 命令；仅训练集、仅完整聚合块，
+  同步旋转翻转特征和标签，不改变成本。消融默认禁用，避免污染 E0。
+- audit 默认重算全部样本，--limit 为每个划分的最大检查数。
+
+### 5. 实际验证
+augmentation_smoke/ 为上传 cost.tif 上的实际测试：
+六组各20训练、4验证、4测试，CPU，1 epoch，单种子42，width=8，state=2。
+六组训练和路径基准完成，168条样本记录通过重算审计（含重复共享验证测试）。
+6个单元测试通过。模型 Dice 均为0，不能据此宣称增强有效或加速。
+本包没有正式训练权重。GPU、超大影像磁盘外搜索及原仓库成本接口仍未验证。
+原始 V1 流程及限制见下文。
+
+---
+# VM-LCP：GIS 成本栅格的 Visual Mamba 风格走廊预测与 Dijkstra
+
+## 项目定位
+可复现实验原型，不是已完成科研结论，也不是原 GitHub 仓库的直接补丁。
+模型为自行实现的轻量四方向选择性状态空间扫描（SS2D）编码器与卷积解码器，
+并非官方 VMamba-Tiny 或官方预训练权重。CPU 使用可微并行前缀扫描，CUDA
+可选安装与 PyTorch/CUDA 兼容的 mamba-ssm 以使用融合算子；未测试 CUDA。
+CPU 参考实现的工作量为 O(L log L)，不能宣称与官方融合算子等速。
+
+## 安装
+Python 3.10+，推荐独立虚拟环境。安装适合硬件的 PyTorch 后执行：
+```
+pip install -r requirements.txt
+python -m pytest -q
+```
+
+## 数据准备
+将自己的 cost.tif 放在项目目录（压缩包不重复包含原始影像）。
+输入必须是投影坐标系、无旋转、单波段非负成本栅格。
+默认 NoData、负值及非有限值不可通行；零成本允许。
+假设成本是每单位地图距离的通行成本；如果你的成本定义不同，必须修改边权。
+上传影像：334×334、30m、EPSG:32650、NoData=-9999、有效值1–96。
+
+```
+python -m vmlcp.cli prepare --raster cost.tif --out data/pilot --n 1000 --patches 64 128 256 --factors 1 2 4
+```
+按四个不重叠地理象限划分，训练使用两个象限，验证与测试各一个。
+在各自象限中采样窗口及起终点，窗口尺寸不超过象限尺寸。
+当前影像象限仅167×167，因此请求256会自动截为167。
+标签为原始窗口上双向累计成本场的5%近最优走廊，然后以最大池化投影到粗尺度。
+每个 NPZ 包含原始成本、7通道输入、标签、坐标、聚合倍数、参考成本及像元间距。
+七通道：平均、最小、最大、标准差、障碍比例、起点、终点。
+训练区域拟合归一化尺度；验证和测试使用同一尺度。仅单张地图的空间划分，
+不能证明跨区域泛化；正式实验需独立地理区域、缓冲带及多张影像。
+窗口内最优不等于全图最优。正式全局任务需另行制作完整区域标签。
+
+## 训练
+```
+python -m vmlcp.cli train --data data/pilot --out runs/v1 --epochs 50 --batch 4 --width 24 --state 8 --device cpu
+```
+有 GPU 时改为 --device cuda，先验证融合算子安装及显存。
+输出 best.pt、history.csv、test_metrics.json；按验证损失选最优模型，
+测试集仅在训练结束后评估。损失为加权 BCE、Dice、障碍惩罚，排除 batch 填充。
+参考扫描在大尺寸输入上可能消耗大量内存，建议先使用小窗口和小 batch。
+
+## 推理及 QGIS
+起终点为原始栅格的零基行列索引（row col），不是经纬度。
+以下端点在上传影像的有效区域内，且已用于冒烟测试。
+```
+python -m vmlcp.cli infer --raster cost.tif --checkpoint runs/v1/best.pt --out outputs/demo --start 113 22 --goal 227 58 --max-dim 128 --mode exact
+```
+输出 corridor_probability.tif（原始 CRS、分辨率和范围）、path.geojson（WGS84）、
+result.json（成本、路径行列、耗时、回退情况等）。可在 QGIS 中直接加载。
+fast：返回走廊内最优候选，无全局最优保证；走廊失败后完整 Dijkstra 回退。
+exact：候选路径作为上界，以原图合法欧氏下界进行 A* 剪枝验证。
+保证仅针对本项目的非负八邻域图（浮点误差除外），不是连续空间全局最优。
+
+## 对比实验
+```
+python -m vmlcp.cli benchmark --data data/pilot --checkpoint runs/v1/best.pt --out runs/v1/benchmark.csv --limit 100
+```
+对比 Dijkstra、A*、VMamba-style fast/exact；报告端到端时间、成本差、回退、
+走廊比例、推理时间。expanded_successful_searches 不含失败搜索轮次，
+不能用于声称完整节点减少比例。运行时间包含失败轮次。
+正式实验还应加入 U-Net、传统多分辨率、真实标签 Oracle、重复计时、峰值内存、
+不同随机种子、独立区域和不同规模；本包尚未实现这些额外基线与统计。
+
+## 与原 GitHub 项目集成
+本项目采用独立参考图：八邻域，边权=(两端成本均值)×实际距离，禁止障碍切角。
+不保证与你的 segment_cost.py 的线积分、方向惩罚、端点连接等完全相同。
+正式集成需替换 search.py 中 neighbors 与 graph 两处，使训练标签、基线、
+走廊搜索和验证共享同一边成本；有向图反向标签使用转置图。
+若方向性成本可能低于当前单位成本下界，应重新证明启发式合法性或使用零启发式。
+不要把模型概率写回原始成本。
+
+## 大影像限制
+prepare 使用 Rasterio Window 读取训练窗口，但拟合归一化尺度时仍读取训练象限。
+infer 使用整数倍统计聚合，保持宽高比，粗尺度预测投影回原始分辨率。
+当前推理仍完整读取原始成本、构建全尺寸概率与掩码；搜索状态使用字典及堆。
+并未实现真正的磁盘外搜索或跨块缓存，不建议直接运行20000×20000影像。
+后续需分块统计金字塔、按需读取原始块、统一跨块搜索状态与磁盘缓存。
+大图加速、GPU显存和模型泛化均未验证。
+
+## 实测记录
+smoke_results/ 中为上传 cost.tif 上 8 个训练、1 个验证、1 个测试样本，
+CPU、1 epoch、width=8、state=2 的流程测试。不是训练好的科研模型。
+Dice 为0，说明该极小训练尚未学会走廊；不能据此宣称加速或预测有效。
+三个单元测试通过；数据制作、训练、测试、基准、整图精确推理成功。
+不附带冒烟权重，避免误作正式模型。

@@ -1,0 +1,15 @@
+{
+  "group": "E1",
+  "seed": 42,
+  "data": "/mnt/data/vmlcp_v2_smoke/data",
+  "out": "/mnt/data/vmlcp_v2_smoke/runs",
+  "epochs": 1,
+  "batch": 4,
+  "width": 8,
+  "state": 2,
+  "lr": 0.0001,
+  "device": "cpu",
+  "threads": 2,
+  "limit": 4,
+  "max_dim": 32
+}

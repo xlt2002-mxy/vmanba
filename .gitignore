@@ -1,0 +1,9 @@
+data/
+runs/
+_v3_backup/
+_dryrun/
+_synthetic/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log

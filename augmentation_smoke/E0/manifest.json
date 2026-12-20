@@ -1,0 +1,49 @@
+{
+  "source": "/mnt/data/cost.tif",
+  "scale": 96.0,
+  "seed": 42,
+  "delta": 0.05,
+  "regions": {
+    "train": [
+      [
+        0,
+        0,
+        167,
+        167
+      ],
+      [
+        167,
+        167,
+        167,
+        167
+      ]
+    ],
+    "val": [
+      [
+        0,
+        167,
+        167,
+        167
+      ]
+    ],
+    "test": [
+      [
+        167,
+        0,
+        167,
+        167
+      ]
+    ]
+  },
+  "counts": {
+    "train": 20,
+    "val": 4,
+    "test": 4
+  },
+  "source_sha256": "b42319782fc0c82bc682844c0b49bad70310dd4c10378ef57868a1a2e90374ee",
+  "group": "E0",
+  "augmentation_counts": {
+    "original": 20
+  },
+  "retries": 0
+}
