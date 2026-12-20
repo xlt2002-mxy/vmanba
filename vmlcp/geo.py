@@ -10,7 +10,8 @@ def read_cost(path, window=None):
             raise ValueError("Rotated rasters are not supported.")
         a=src.read(1,window=window,masked=True)
         c=np.asarray(a.data,dtype=np.float32).copy()
-        valid=~np.ma.getmaskarray(a)&np.isfinite(c)&(c>=0)
+        # Match original GIS loader: NoData/mask, non-finite, negative and zero are impassable.
+        valid=~np.ma.getmaskarray(a)&np.isfinite(c)&(c>0)
         c[~valid]=np.inf
         return c,valid,src.window_transform(window) if window else src.transform,src.crs
 

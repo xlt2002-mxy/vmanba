@@ -73,7 +73,7 @@ augmentation_smoke/ 为上传 cost.tif 上的实际测试：
 六组各20训练、4验证、4测试，CPU，1 epoch，单种子42，width=8，state=2。
 六组训练和路径基准完成，168条样本记录通过重算审计（含重复共享验证测试）。
 6个单元测试通过。模型 Dice 均为0，不能据此宣称增强有效或加速。
-本包没有正式训练权重。GPU、超大影像磁盘外搜索及原仓库成本接口仍未验证。
+本包没有正式训练权重。GPU、超大影像磁盘外搜索仍未验证；原仓库栅格成本口径已对齐（见「与原 GitHub 项目集成」）。
 原始 V1 流程及限制见下文。
 
 ---
@@ -145,10 +145,12 @@ python -m vmlcp.cli benchmark --data data/pilot --checkpoint runs/v1/best.pt --o
 不同随机种子、独立区域和不同规模；本包尚未实现这些额外基线与统计。
 
 ## 与原 GitHub 项目集成
-本项目采用独立参考图：八邻域，边权=(两端成本均值)×实际距离，禁止障碍切角。
-不保证与你的 segment_cost.py 的线积分、方向惩罚、端点连接等完全相同。
-正式集成需替换 search.py 中 neighbors 与 graph 两处，使训练标签、基线、
-走廊搜索和验证共享同一边成本；有向图反向标签使用转置图。
+成本口径已与 https://github.com/williamsonedward88/GIS-.git 核对：
+八邻域，边权=(两端成本均值)×实际距离，禁止障碍切角，零值/NoData 禁行；
+原仓库 real/cost.tif 与本项目 cost.tif 相同，5 组 cases.json 的 Dijkstra/A*
+总成本与展开数逐位一致（experiments/verify_original_cost_rule.py）。
+仍未实现：离像元中心端点的 enter/tail 直线段、方向模型、任意角度路径。
+搜索/标签/验证已共享同一边成本（search.neighbors/graph）；有向图反向标签使用转置图。
 若方向性成本可能低于当前单位成本下界，应重新证明启发式合法性或使用零启发式。
 不要把模型概率写回原始成本。
 
