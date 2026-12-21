@@ -182,6 +182,14 @@ python -m vmlcp.cli benchmark --data data/pilot --checkpoint runs/v1/best.pt --o
    同引擎下被无模型粗势 A* 全面压制（更慢且近似），因此定位为接口可行性验证与探索性对照，
    不声称优于无模型基线；详见 `接入原GIS仓库_VMLCP适配器_2026-12-20.md`。
 
+3. **cost2 实跑与尺度扫描**（2026-12-21）：2004×2004 的 `D:/pku/gis/cost2.tif` 上粗势 A*
+   热态 10.23 s（2.20×，gap 0），VMamba 桥接 GPU 17.58 s（gap 0.85%，1.30×）；
+   501²–4008² 尺度扫描（0.25M–16M 像元，面积 64×）**未出现模型反超**：VMamba/粗势 A* 热态
+   耗时比 0.97–1.02，VMamba gap 0.12%–1.95%，粗势 A* 全尺度精确。详见
+   `尺度扫描_模型引导vs粗势A星_2026-12-21.md`。注意 `astar._MAX_TABLE_BYTES=400 MB`
+   限制最大约 2560²（6,553,600 像元），更大影像粗势 A* 会回退到原 A*、VMamba 回退到
+   vmlcp 参考搜索；4008² 需放宽上限或分块/多级粗图。
+
 路线 B 同引擎基线脚本：`adaptive_lcp/scripts/benchmark_solvers.py`（对比 Dijkstra / A* /
 粗势 A* / 加权 A* ε 网格 / VMamba，输出逐例 CSV 与 summary JSON），并新增
 `WeightedAStarSolver`（有界加权 A*）作无模型近似基线。
