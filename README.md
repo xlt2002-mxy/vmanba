@@ -173,7 +173,10 @@ python -m vmlcp.cli benchmark --data data/pilot --checkpoint runs/v1/best.pt --o
    原仓库测试 37 passed（新增 16 项）。详见 `粗势A星正式求解器与同引擎基线_2026-12-21.md`。
    QGIS 3.44.16 实测（本机，offscreen）：插件已通过目录联接装入用户配置插件目录并可被识别；
    QGIS Python 3.12 下 Dijkstra 326.8 ms、粗势 A* 193.2 ms（1.69×，gap 0，5/5），
-   模式选择「粗势 A*（精确）」全流程通过；VMamba 模式在 QGIS Python 中因缺 torch/rasterio 不可用。
+   模式选择「粗势 A*（精确）」全流程通过。VMamba 模式在 QGIS Python 中缺 torch/rasterio，
+   已改为**外部解释器桥接**：`vmlcp/bridge_worker.py` 在 Lcvlm 子进程里算概率与粗势（GPU 6.21 s /
+   CPU 5.27 s 冷启动，成本与进程内一致），QGIS 端不装 torch；配置见 `bridge_config.json` 与
+   `QGIS外部环境桥接_VMLCP_2026-12-21.md`。
 2. **可选 VMamba 适配器**（`vmlcp_solver.py`，solver 名 `vmamba`）：复用 8 邻域边权表按模型概率重加权
    并配 b2 粗势；100 窗口 gap 均 0.968%/max 9.753%、1.50×，全图 gap 均 3.68%/max 10.87%、1.60×。
    同引擎下被无模型粗势 A* 全面压制（更慢且近似），因此定位为接口可行性验证与探索性对照，
