@@ -1,0 +1,50 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>04 · 尺度扫描</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    尺度扫描 501²–4008²：模型与粗势耗时基本持平，未出现交叉点
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>VM-LCP V3 · 2026-12-21</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 12, paddingBottom: 10 }}>
+            <Box style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <Image src='assets/scaling.png' style={{ width: 1060, height: 304, borderRadius: 8 }} />
+                <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 5 }}>左：热态求解时间（对数轴，Dijkstra / 原 A* / 粗势 A* / VMamba）；中：VMamba 与粗势热态耗时比；右：VMamba 成本 gap</Text>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 20 }}>
+                <Box style={{ flex: 1, height: 128, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '12px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 26, fontWeight: 'bold', color: '#1E4FA8' }}>0.97–1.02</Text>
+                    <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 2 }}>VMamba / 粗势 A* 热态耗时比</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4, lineHeight: 1.5 }}>6 个尺度互有 ±3% 上下，未随面积扩大而下降</Text>
+                </Box>
+                <Box style={{ flex: 1, height: 128, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 26, fontWeight: 'bold', color: '#0E3F8C' }}>0.12%–1.95%</Text>
+                    <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 2 }}>VMamba gap 区间；粗势 A* 恒为 0</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4, lineHeight: 1.5 }}>粗势六尺度全部与 Dijkstra 逐位一致，模型始终是近似解</Text>
+                </Box>
+                <Box style={{ flex: 1, height: 128, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 26, fontWeight: 'bold', color: '#0E3F8C' }}>8–209 ms</Text>
+                    <Text style={{ fontSize: 14, color: '#1A2230', marginTop: 2 }}>模型热态推理：近乎常数</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4, lineHeight: 1.5 }}>增量主要来自重加权边表：31 ms 涨到 2.25 s</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '10px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    结论：面积放大 64× 仍未出现模型反超；4008² 上模型访问节点反而多于粗势 A*，高分辨率不是模型辅助的有利场景。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>设置：cost2 居中裁剪 / 平铺构造 6 个尺度，每尺度单一起终点，每例 repeat=2 取热态；来源：runs/v3_scaling/scaling_results*.json</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>09</Text>
+        </Box>
+    </Box>
+</Slide>

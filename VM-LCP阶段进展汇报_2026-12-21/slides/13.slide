@@ -1,0 +1,108 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>05 · 工程交付</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    交付已通过全套验证：原仓库 55 项测试通过，新增 5 个模块与 1 套基准脚本
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>VM-LCP V3 · 2026-12-21</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 14, paddingBottom: 10 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 22 }}>
+                <Box style={{ width: 730, display: 'flex', flexDirection: 'column' }}>
+                    <Table
+                        style={{ width: 730, height: 462 }}
+                        defaultTextStyle={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', fontSize: 14, color: '#1A2230', textAlign: 'left' }}
+                        defaultParagraphStyle={{ textAlign: 'left', lineHeight: 1.3 }}
+                        defaultCellStyle={{
+                            border: {
+                                top: { width: 0, color: '#FFFFFF' },
+                                bottom: { width: 1, color: '#E5E7EB' },
+                                left: { width: 0, color: '#FFFFFF' },
+                                right: { width: 0, color: '#FFFFFF' },
+                            },
+                        }}
+                        cells={[
+                            [
+                                { text: '模块', cellStyle: { background: { color: '#0E3F8C' }, padding: [8, 10] }, textStyle: { bold: true, color: '#FFFFFF', fontSize: 14 } },
+                                { text: '位置', cellStyle: { background: { color: '#0E3F8C' }, padding: [8, 10] }, textStyle: { bold: true, color: '#FFFFFF', fontSize: 14 } },
+                                { text: '关键能力', cellStyle: { background: { color: '#0E3F8C' }, padding: [8, 10] }, textStyle: { bold: true, color: '#FFFFFF', fontSize: 14 } },
+                                { text: '验证', cellStyle: { background: { color: '#0E3F8C' }, padding: [8, 10] }, textStyle: { bold: true, color: '#FFFFFF', fontSize: 14 } },
+                            ],
+                            [
+                                { text: '粗势 A* 正式求解器', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { bold: true, fontSize: 14 } },
+                                { text: 'core/solver/coarse_astar.py', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { fontSize: 13 } },
+                                { text: 'b2 块松弛粗图 + 精确 A*；weight 有界模式', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { fontSize: 14 } },
+                                { text: '16+3 项', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { fontSize: 14, bold: true, color: '#1E4FA8' } },
+                            ],
+                            [
+                                { text: '证书引导', cellStyle: { padding: [8, 10] }, textStyle: { bold: true, fontSize: 14 } },
+                                { text: 'core/solver/certified_guided.py', cellStyle: { padding: [8, 10] }, textStyle: { fontSize: 13 } },
+                                { text: 'phase 1 上界 + phase 2 精确剪枝；certify / tie_break', cellStyle: { padding: [8, 10] }, textStyle: { fontSize: 14 } },
+                                { text: '12 项', cellStyle: { padding: [8, 10] }, textStyle: { fontSize: 14, bold: true, color: '#1E4FA8' } },
+                            ],
+                            [
+                                { text: 'VMamba 适配器与桥接', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { bold: true, fontSize: 14 } },
+                                { text: 'vmlcp_solver.py + bridge_worker.py', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { fontSize: 13 } },
+                                { text: '外部解释器子进程；VMLCP_DEVICE 选 CPU / GPU', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { fontSize: 14 } },
+                                { text: '10 项', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { fontSize: 14, bold: true, color: '#1E4FA8' } },
+                            ],
+                            [
+                                { text: '有界加权 A*', cellStyle: { padding: [8, 10] }, textStyle: { bold: true, fontSize: 14 } },
+                                { text: 'core/solver/weighted_astar.py', cellStyle: { padding: [8, 10] }, textStyle: { fontSize: 13 } },
+                                { text: 'f = g + (1+ε)h，成本落在 [C*, (1+ε)C*]', cellStyle: { padding: [8, 10] }, textStyle: { fontSize: 14 } },
+                                { text: '界测试', cellStyle: { padding: [8, 10] }, textStyle: { fontSize: 14, bold: true, color: '#1E4FA8' } },
+                            ],
+                            [
+                                { text: '同引擎基准脚本', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { bold: true, fontSize: 14 } },
+                                { text: 'scripts/benchmark_solvers.py', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { fontSize: 13 } },
+                                { text: 'Dijkstra / A* / 粗势 / 加权 / 证书 / VMamba 统一对比，支持单对栅格', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { fontSize: 14 } },
+                                { text: 'CSV + JSON', cellStyle: { padding: [8, 10], background: { color: '#F0F5FC' } }, textStyle: { fontSize: 14, bold: true, color: '#1E4FA8' } },
+                            ],
+                            [
+                                { text: '界面与选择器', cellStyle: { padding: [8, 10] }, textStyle: { bold: true, fontSize: 14 } },
+                                { text: 'registry / algorithm_selector / dialog.py', cellStyle: { padding: [8, 10] }, textStyle: { fontSize: 13 } },
+                                { text: '模式下拉 8 项：粗势 A*、VMamba、证书引导等', cellStyle: { padding: [8, 10] }, textStyle: { fontSize: 14 } },
+                                { text: '全套通过', cellStyle: { padding: [8, 10] }, textStyle: { fontSize: 14, bold: true, color: '#1E4FA8' } },
+                            ],
+                        ]}
+                    />
+                </Box>
+
+                <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                    <Box style={{ background: '#0E3F8C', borderRadius: 10, padding: '16px 20px', display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 14, color: '#C6D8F0', letterSpacing: 1 }}>提交与文档</Text>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#FFFFFF', lineHeight: 1.65, marginTop: 8 }}>原仓库分支 vmamba-adapter：b0aab00（未推送）</Text>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#FFFFFF', lineHeight: 1.65 }}>研究项目：720ddbc（未推送）</Text>
+                        <Text style={{ fontSize: 14, color: '#C6D8F0', lineHeight: 1.65, marginTop: 4 }}>新增 5 篇专题报告，README / 根 README / V3 计划同步更新</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>尚未完成 / 待确认</Text>
+                        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.75, marginTop: 6 }}>
+                            1. 真实桌面 QGIS 手动点击交互（当前为 offscreen 验证）<br />
+                            2. 常驻 worker 降低桥接冷启动；界面 GPU / CPU 下拉框<br />
+                            3. 把适配器分支整理为 PR（尚未推送上游）<br />
+                            4. 超过 5120² 的分块 / 多级粗图<br />
+                            5. M5 对照：独立地图、强基线、多 seed
+                        </Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '10px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    交付状态：精度、边界与回退均有测试覆盖，从「能跑」推进到「可复核」；对外发布仍以未推送的本地分支为准，整理 PR 是下一步。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>验证环境：D:/condaEnvs/Lcvlm/python.exe -m pytest -q → 55 passed；QGIS 3.44.16 自带 Python 3.12 另做插件加载与桥接实测</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>13</Text>
+        </Box>
+    </Box>
+</Slide>

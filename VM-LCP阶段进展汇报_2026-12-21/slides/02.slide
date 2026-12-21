@@ -1,0 +1,59 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 430, height: 720, background: '#0E3F8C' }} />
+    <Box style={{ position: 'absolute', top: 0, left: 430, width: 10, height: 720, background: '#F0F5FC' }} />
+
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 430, height: 720, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '110px 64px 72px 72px' }}>
+        <Box style={{ display: 'flex', flexDirection: 'column' }}>
+            <Text style={{ fontSize: 15, color: '#C6D8F0', letterSpacing: 2 }}>阶段进展汇报</Text>
+            <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 64, fontWeight: 'bold', color: '#FFFFFF', marginTop: 16, lineHeight: 1.15 }}>
+                目录
+            </Text>
+            <Box style={{ width: 64, height: 4, background: '#FFFFFF', marginTop: 26, borderRadius: 2 }} />
+            <Text style={{ fontSize: 19, color: '#C6D8F0', lineHeight: 1.65, marginTop: 22 }}>
+                本次汇报聚焦 2026-12-21 相对前一阶段的五项新增工作，以及与既有结论的关系。
+            </Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'column' }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#C6D8F0' }}>2026 年 12 月 21 日</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#C6D8F0', marginTop: 8 }}>VM-LCP V3 · 研究进展</Text>
+        </Box>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 74, left: 500, width: 720, display: 'flex', flexDirection: 'column' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', paddingBottom: 20, borderBottom: '1px solid #D6DCE5' }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', width: 76 }}>01</Text>
+            <Box style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 27, fontWeight: 'bold', color: '#1A2230' }}>本次新增总览</Text>
+                <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 5 }}>五项新增工作与一条核心判断</Text>
+            </Box>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', paddingBottom: 20, paddingTop: 20, borderBottom: '1px solid #D6DCE5' }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', width: 76 }}>02</Text>
+            <Box style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 27, fontWeight: 'bold', color: '#1A2230' }}>粗势 A*：从实验到正式精确求解器</Text>
+                <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 5 }}>块松弛粗图、可采纳势与同引擎基线</Text>
+            </Box>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', paddingBottom: 20, paddingTop: 20, borderBottom: '1px solid #D6DCE5' }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', width: 76 }}>03</Text>
+            <Box style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 27, fontWeight: 'bold', color: '#1A2230' }}>QGIS 插件与外部环境桥接</Text>
+                <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 5 }}>界面实测、子进程桥接与 CPU / GPU 设备选择</Text>
+            </Box>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', paddingBottom: 20, paddingTop: 20, borderBottom: '1px solid #D6DCE5' }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', width: 76 }}>04</Text>
+            <Box style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 27, fontWeight: 'bold', color: '#1A2230' }}>尺度扫描与带证书的模型引导</Text>
+                <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 5 }}>模型是否有额外收益、负结果与有界基线</Text>
+            </Box>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', paddingTop: 20 }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 32, fontWeight: 'bold', color: '#1E4FA8', width: 76 }}>05</Text>
+            <Box style={{ flex: 1 }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 27, fontWeight: 'bold', color: '#1A2230' }}>大图支持与工程交付</Text>
+                <Text style={{ fontSize: 17, color: '#4A5568', marginTop: 5 }}>边表上限、数组化搜索、测试结果与产物</Text>
+            </Box>
+        </Box>
+    </Box>
+</Slide>

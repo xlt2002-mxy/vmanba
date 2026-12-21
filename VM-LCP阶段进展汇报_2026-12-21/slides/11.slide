@@ -1,0 +1,93 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>04 · 带证书的模型引导</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    证书机制成立但更慢：带证书的模型引导仍是负结果
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>VM-LCP V3 · 2026-12-21</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 14, paddingBottom: 10 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'stretch' }}>
+                <Box style={{ flex: 1, height: 104, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>phase 1 · 模型给上界</Text>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 3 }}>VMamba 概率软重加权 + b2 粗势出发，用 segment_cost 核算原成本，记为 UB</Text>
+                </Box>
+                <Box style={{ width: 24, height: 104, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 18, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, height: 104, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>phase 2 · 精确 A* 剪枝</Text>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 3 }}>原成本边表 + 可采纳粗势；剪掉 f &gt; UB/(1+ε) 的节点，堆耗尽时取最小被剪 f 为 LB</Text>
+                </Box>
+                <Box style={{ width: 24, height: 104, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 18, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, height: 104, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>输出证书</Text>
+                    <Text style={{ fontSize: 13.5, color: '#1A2230', lineHeight: 1.55, marginTop: 3 }}>LB ≤ C* ≤ UB 且 (UB−LB)/LB ≤ ε；ε = 0 即证明 UB 最优</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 22 }}>
+                <Box style={{ width: 668, display: 'flex', flexDirection: 'column' }}>
+                    <Chart
+                        style={{ width: '100%', height: 316 }}
+                        chartType='barChart'
+                        grouping='clustered'
+                        title='相对 Dijkstra 的配对加速中位（×）：证书方案落后于无模型基线'
+                        titleColor='#0E3F8C'
+                        showLegend={true}
+                        showDataLabels={true}
+                        legendColor='#4A5568'
+                        axisColor='#4A5568'
+                        dataLabelColor='#1A2230'
+                        colors={['#0E3F8C', '#3D7BD9', '#D9534F', '#FFC107']}
+                        background='#FFFFFF'
+                        data={[
+                            ['数据集', '粗势 A*', '有界加权 ε=2%', '证书引导 ε=2%', 'VMamba 引导'],
+                            ['E5 窗口 ×100', 2.20, 2.26, 0.90, 1.57],
+                            ['真实全图 ×5', 1.69, 1.68, 0.85, 1.59],
+                            ['cost2 2004²', 2.35, 2.32, 1.24, 2.41],
+                        ]}
+                    />
+                    <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 2 }}>证书引导的 gap 为 0–2%，加权粗势 gap ≤ 0.1%，VMamba 为近似（cost2 gap 0.85%）；同轮 repeat 取最小值</Text>
+                </Box>
+
+                <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>证书逐例成立：530 / 530</Text>
+                        <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 3 }}>LB ≤ cost ≤ UB、证书 gap 不超 ε 全部满足；加权粗势 318 条也全部在 ε 界内。</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>为什么慢</Text>
+                        <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 3 }}>phase 2 仍要展开几乎全部 f ≤ T 的节点，phase 1 的引导成本收不回来；窗口上只少约 5% 展开。</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>tie-break 几乎无效</Text>
+                        <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 3 }}>仅让概率参与等 f 排序：100 个窗口里 16 个少 1–2 个节点，平均 −0.05%，成本保持精确。</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>推荐的无模型有界基线</Text>
+                        <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 3 }}>CoarseAStar(weight=1+ε)，ε=2% 时 2.26×（窗口）/ 2.32×（cost2），单遍且有 ε 界。</Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '10px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    结论：证书证明「模型上界不破坏最优性」，但总耗时高于无模型粗势；certified_guided 保留为评估工具与论文消融，不作为默认求解器。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：带证书的模型引导_2026-12-21.md；certified_guided.py（solver 名 certified_guided），QGIS 第 8 个模式</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>11</Text>
+        </Box>
+    </Box>
+</Slide>

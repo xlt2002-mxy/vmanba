@@ -1,0 +1,74 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>03 · QGIS 集成</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    QGIS 插件已可加载运行：粗势 A* 热态 193 ms、1.69×、gap 0
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>VM-LCP V3 · 2026-12-21</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 16, paddingBottom: 10 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 20 }}>
+                <Box style={{ flex: 1, height: 120, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 14, color: '#4A5568' }}>QGIS 内 Dijkstra 热态中位</Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 40, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.2, marginTop: 4 }}>326.8 ms</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568' }}>QGIS 自带 Python 3.12，5 组真实用例</Text>
+                </Box>
+                <Box style={{ flex: 1, height: 120, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>粗势 A* 热态中位（本次新增）</Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 40, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginTop: 4 }}>193.2 ms</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568' }}>首次运行 834 ms 含 scipy 导入与粗图构建</Text>
+                </Box>
+                <Box style={{ flex: 1, height: 120, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 14, color: '#1E4FA8' }}>配对加速 · 成本偏差</Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 40, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.2, marginTop: 4 }}>1.69× / 0</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568' }}>5/5 用例 cost 与 Dijkstra 逐位一致</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 20 }}>
+                <Box style={{ flex: 1, height: 282, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '18px 22px', display: 'flex', flexDirection: 'column' }}>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#A7B4C6' }} />
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#4A5568' }}>之前（12-20）</Text>
+                    </Box>
+                    <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.7, marginTop: 12 }}>
+                        适配器与对照脚本已接入原仓库，但本机当时未确认 QGIS / GDAL，仅做了无界面脚本对照；对话框选项虽已添加，GUI 加载与运行完全未验证。
+                    </Text>
+                    <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.7, marginTop: 10 }}>
+                        同时已知 QGIS 自带 Python 缺 torch 与 rasterio，VMamba 模式在插件内不可用。
+                    </Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', marginTop: 'auto' }}>状态：接口层可用，平台层未证实</Text>
+                </Box>
+                <Box style={{ flex: 1, height: 282, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '18px 22px', display: 'flex', flexDirection: 'column' }}>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#1E4FA8' }} />
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>本次（12-21）</Text>
+                    </Box>
+                    <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.7, marginTop: 12 }}>
+                        插件目录联接装入用户配置目录，findPlugins 识别 metadata；classFactory → initGui → run 创建对话框，模式列表含「粗势 A*（精确）」。
+                    </Text>
+                    <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.7, marginTop: 10 }}>
+                        在 QGIS 自带 Python 下以 offscreen 运行 _do_run，真实栅格全流程通过并输出结果图层。
+                    </Text>
+                    <Text style={{ fontSize: 14, color: '#1E4FA8', marginTop: 'auto' }}>状态：插件可加载、可出图；桌面点击待手动确认</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '10px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    定位：精确求解与出图链路已在 QGIS 内跑通；VMamba 所需的 torch 与模型推理不塞进 QGIS，改由外部子进程桥接（下一页）。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>环境：QGIS 3.44.16（D:\Program Files\QGIS 3.44.16，内置 Python 3.12.16）；offscreen 实测，对话框通过 _do_run 驱动</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>06</Text>
+        </Box>
+    </Box>
+</Slide>

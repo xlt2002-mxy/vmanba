@@ -1,0 +1,106 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>01 · 本次新增总览</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    五项新增落地：粗势 A* 成为精确主力，模型退回可选近似
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>VM-LCP V3 · 2026-12-21</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'row', gap: 24, paddingTop: 16, paddingBottom: 12 }}>
+            <Box style={{ width: 780, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 92, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, paddingLeft: 18, paddingRight: 18, gap: 14 }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 30, fontWeight: 'bold', color: '#1E4FA8', width: 42 }}>01</Text>
+                    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 21, fontWeight: 'bold', color: '#1A2230', lineHeight: 1.3 }}>粗势 A* 正式求解器</Text>
+                        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 4 }}>自包含移植 b2 块松弛粗图与势，在原仓库注册为精确求解器 coarse_astar</Text>
+                    </Box>
+                    <Box style={{ width: 112, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>2.14×</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 3 }}>窗口配对加速</Text>
+                    </Box>
+                </Box>
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 92, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, paddingLeft: 18, paddingRight: 18, gap: 14 }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 30, fontWeight: 'bold', color: '#1E4FA8', width: 42 }}>02</Text>
+                    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 21, fontWeight: 'bold', color: '#1A2230', lineHeight: 1.3 }}>QGIS 插件与外部桥接</Text>
+                        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 4 }}>3.44.16 插件可加载运行；子进程桥接让 QGIS 端不装 torch 也能跑模型</Text>
+                    </Box>
+                    <Box style={{ width: 112, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>1.69×</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 3 }}>QGIS 内加速</Text>
+                    </Box>
+                </Box>
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 92, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, paddingLeft: 18, paddingRight: 18, gap: 14 }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 30, fontWeight: 'bold', color: '#1E4FA8', width: 42 }}>03</Text>
+                    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 21, fontWeight: 'bold', color: '#1A2230', lineHeight: 1.3 }}>cost2 实跑与尺度扫描</Text>
+                        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 4 }}>2004² 实跑；501²–4008² 扫描模型与粗势耗时，未出现交叉点</Text>
+                    </Box>
+                    <Box style={{ width: 128, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>0.97–1.02</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 3 }}>模型 / 粗势热态比</Text>
+                    </Box>
+                </Box>
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 92, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, paddingLeft: 18, paddingRight: 18, gap: 14 }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 30, fontWeight: 'bold', color: '#1E4FA8', width: 42 }}>04</Text>
+                    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 21, fontWeight: 'bold', color: '#1A2230', lineHeight: 1.3 }}>带证书的模型引导</Text>
+                        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 4 }}>phase 1 给上界、phase 2 精确剪枝；证书成立但整体更慢，保留为消融</Text>
+                    </Box>
+                    <Box style={{ width: 128, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>530 / 530</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 3 }}>证书逐例成立</Text>
+                    </Box>
+                </Box>
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 92, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, paddingLeft: 18, paddingRight: 18, gap: 14 }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 30, fontWeight: 'bold', color: '#1E4FA8', width: 42 }}>05</Text>
+                    <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 21, fontWeight: 'bold', color: '#1A2230', lineHeight: 1.3 }}>大图支持与工程交付</Text>
+                        <Text style={{ fontSize: 15, color: '#4A5568', marginTop: 4 }}>边表上限 1 GiB 可配、扁平数组搜索、自适应块大小；原仓库 55 项测试通过</Text>
+                    </Box>
+                    <Box style={{ width: 128, display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>69.17 s</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 3 }}>4008² 热态 · 2.04×</Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ flex: 1, background: '#0E3F8C', borderRadius: 12, padding: '26px 26px 22px 26px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontSize: 14, color: '#C6D8F0', letterSpacing: 1.5 }}>核心判断</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 22, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.6, marginTop: 14 }}>
+                        模型适配器只解决「能否接入与运行」。同引擎下粗势 A* 更快且 gap 恒为 0，模型当前没有超出它的净收益。
+                    </Text>
+                    <Text style={{ fontSize: 16, color: '#C6D8F0', lineHeight: 1.65, marginTop: 14 }}>
+                        因此论文主线落在精确粗势与有界搜索，模型保留为可选近似、接口验证与消融对象。
+                    </Text>
+                </Box>
+                <Box style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <Box style={{ height: 1, background: '#3D7BD9', marginBottom: 4 }} />
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 20, fontWeight: 'bold', color: '#FFFFFF', width: 92 }}>2.14×</Text>
+                        <Text style={{ fontSize: 14, color: '#C6D8F0' }}>100 窗口精确加速，成本与 Dijkstra 一致</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 20, fontWeight: 'bold', color: '#FFFFFF', width: 92 }}>0.97–1.02</Text>
+                        <Text style={{ fontSize: 14, color: '#C6D8F0' }}>全尺度模型 / 粗势热态耗时比</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 20, fontWeight: 'bold', color: '#FFFFFF', width: 92 }}>0.85×</Text>
+                        <Text style={{ fontSize: 14, color: '#C6D8F0' }}>证书引导在真实全图的加速，慢于 Dijkstra</Text>
+                    </Box>
+                </Box>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>口径：同引擎 Lcvlm 环境（RTX 5070），加速为相对 Dijkstra 的配对中位；数据均可回溯至 2026-12-21 五份报告</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>03</Text>
+        </Box>
+    </Box>
+</Slide>

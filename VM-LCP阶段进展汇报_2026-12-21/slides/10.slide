@@ -1,0 +1,75 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>04 · 成本拆解</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    模型侧的增量来自重加权边表，搜索节省随尺度下降而被吃满
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>VM-LCP V3 · 2026-12-21</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 14, paddingBottom: 10 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 22 }}>
+                <Box style={{ width: 648, display: 'flex', flexDirection: 'column' }}>
+                    <Chart
+                        style={{ width: '100%', height: 420 }}
+                        chartType='barChart'
+                        grouping='clustered'
+                        title='各尺度耗时拆解（ms）：搜索节省 vs 模型侧新增 vs 净差'
+                        titleColor='#0E3F8C'
+                        showLegend={true}
+                        showDataLabels={true}
+                        legendColor='#4A5568'
+                        axisColor='#4A5568'
+                        dataLabelColor='#1A2230'
+                        colors={['#1E4FA8', '#D9534F', '#A7B4C6']}
+                        background='#FFFFFF'
+                        data={[
+                            ['尺度', '搜索节省', '模型侧新增', '净差'],
+                            ['501²', 59, 39, -19],
+                            ['1002²', 230, 157, -75],
+                            ['1503²', 245, 368, 105],
+                            ['2004²', 834, 647, -213],
+                            ['2560t', 1476, 1017, -496],
+                            ['4008t', 1637, 2459, 670],
+                        ]}
+                    />
+                    <Text style={{ fontSize: 13, color: '#4A5568', marginTop: 4 }}>模型侧新增 = 热态推理 + 概率重加权边表；净差 &lt; 0 表示 VMamba 略快，单位 ms，取自 1 次热态计时（±2–3% 噪声）</Text>
+                </Box>
+
+                <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>推理不是瓶颈</Text>
+                        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 3 }}>模型输入始终 ≤128²，热态推理 8–209 ms；从 0.25M 到 16M 像元增长有限。</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>重加权边表随面积同阶增长</Text>
+                        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 3 }}>概率重加权边表从 31 ms 涨到 2.25 s，是模型侧新增的主要来源。</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>搜索节省在缩小</Text>
+                        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 3 }}>501² 省 7.2%，4008² 只省 2.0%；factor 从 4 升到 32，下采样视图远离训练分布。</Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>净差没有趋势</Text>
+                        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 3 }}>各尺度净差在 −0.50 至 +0.67 s 之间摆动；4008² 为 +0.67 s，模型更慢。</Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '10px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    路线判断：继续调 λ 或更换主干不值得；若保留模型，应改机制——可容许势、走廊剪枝加精确兜底、或多尺度训练。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：尺度扫描_模型引导vs粗势A星_2026-12-21.md §3；单模型单 seed、单一地图，绝对值仅作趋势参考</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>10</Text>
+        </Box>
+    </Box>
+</Slide>

@@ -1,0 +1,68 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: 0, position: 'relative' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 10, background: '#1E4FA8' }} />
+    <Box style={{ position: 'absolute', top: 10, left: 0, width: 1280, height: 3, background: '#E8EFF8' }} />
+    <Box style={{ position: 'absolute', top: 0, left: 790, width: 490, height: 720, background: '#F0F5FC' }} />
+
+    <svg width={250} height={190} viewBox='0 0 250 190' style={{ position: 'absolute', top: 54, right: 46 }}>
+        <rect x='0' y='0' width='46' height='40' rx='7' fill='#DCE8F7' />
+        <rect x='51' y='0' width='46' height='40' rx='7' fill='#C6D8F0' />
+        <rect x='102' y='0' width='46' height='40' rx='7' fill='#E8EFF8' />
+        <rect x='153' y='0' width='46' height='40' rx='7' fill='#C6D8F0' />
+        <rect x='204' y='0' width='46' height='40' rx='7' fill='#DCE8F7' />
+        <rect x='0' y='45' width='46' height='40' rx='7' fill='#C6D8F0' />
+        <rect x='51' y='45' width='46' height='40' rx='7' fill='#1E4FA8' />
+        <rect x='102' y='45' width='46' height='40' rx='7' fill='#DCE8F7' />
+        <rect x='153' y='45' width='46' height='40' rx='7' fill='#E8EFF8' />
+        <rect x='204' y='45' width='46' height='40' rx='7' fill='#C6D8F0' />
+        <rect x='0' y='90' width='46' height='40' rx='7' fill='#E8EFF8' />
+        <rect x='51' y='90' width='46' height='40' rx='7' fill='#DCE8F7' />
+        <rect x='102' y='90' width='46' height='40' rx='7' fill='#C6D8F0' />
+        <rect x='153' y='90' width='46' height='40' rx='7' fill='#DCE8F7' />
+        <rect x='204' y='90' width='46' height='40' rx='7' fill='#E8EFF8' />
+        <rect x='0' y='135' width='46' height='40' rx='7' fill='#C6D8F0' />
+        <rect x='51' y='135' width='46' height='40' rx='7' fill='#DCE8F7' />
+        <rect x='102' y='135' width='46' height='40' rx='7' fill='#E8EFF8' />
+        <rect x='153' y='135' width='46' height='40' rx='7' fill='#3D7BD9' />
+        <rect x='204' y='135' width='46' height='40' rx='7' fill='#DCE8F7' />
+    </svg>
+
+    <Box style={{ position: 'absolute', top: 118, left: 70, width: 670, display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 2 }}>
+            VM-LCP V3 · 阶段进展汇报
+        </Text>
+        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 62, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.22, marginTop: 18 }}>
+            从模型适配器<br />到精确粗势 A*
+        </Text>
+        <Box style={{ width: 74, height: 4, background: '#1E4FA8', marginTop: 28, borderRadius: 2 }} />
+        <Text style={{ fontSize: 23, color: '#4A5568', lineHeight: 1.62, marginTop: 24 }}>
+            2026-12-21 新增工作：粗势 A* 正式求解器、QGIS 插件与外部桥接、尺度扫描、证书引导与大图支持
+        </Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 574, left: 70, width: 670, display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 22 }}>
+        <Text style={{ fontSize: 16, color: '#1A2230' }}>汇报：VM-LCP 项目组</Text>
+        <Box style={{ width: 1, height: 16, background: '#D6DCE5' }} />
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>2026 年 12 月 21 日</Text>
+    </Box>
+
+    <Box style={{ position: 'absolute', top: 262, left: 846, width: 384, display: 'flex', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 15, color: '#4A5568', letterSpacing: 1 }}>同引擎 · E5 测试窗口 100 个</Text>
+        <Text style={{ fontFamily: 'Arial', fontSize: 92, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.05 }}>
+            2.14×
+        </Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', marginTop: 2 }}>配对加速中位 · 成本 gap = 0</Text>
+        <Box style={{ width: 330, height: 1, background: '#D6DCE5', marginTop: 24, marginBottom: 16 }} />
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', width: 124 }}>11.59 ms</Text>
+            <Text style={{ fontSize: 16, color: '#4A5568' }}>粗势 A* 耗时中位（100 窗口）</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', width: 124 }}>1.62×</Text>
+            <Text style={{ fontSize: 16, color: '#4A5568' }}>真实全图 5 例 · gap 0</Text>
+        </Box>
+        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', width: 124 }}>69.17 s</Text>
+            <Text style={{ fontSize: 16, color: '#4A5568' }}>4008² 热态 · 2.04× · gap 0</Text>
+        </Box>
+    </Box>
+</Slide>

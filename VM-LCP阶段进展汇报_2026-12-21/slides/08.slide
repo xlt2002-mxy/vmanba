@@ -1,0 +1,71 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>04 · 实跑与尺度扫描</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    cost2 实跑：2004² 影像上粗势 A* 热态 10.23 s、2.20×，gap 0
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>VM-LCP V3 · 2026-12-21</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 14, paddingBottom: 10 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 24 }}>
+                <Box style={{ width: 400, display: 'flex', flexDirection: 'column' }}>
+                    <Image src='assets/cost2_path.png' style={{ width: 400, height: 400, borderRadius: 10, objectFit: 'cover' }} />
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 }}>
+                        <Box style={{ width: 8, height: 8, borderRadius: 4, background: '#D9534F' }} />
+                        <Text style={{ fontSize: 14, color: '#4A5568' }}>cost2.tif（2004×2004）上的粗势 A* 路径：红为路径，蓝 / 黄为起终点</Text>
+                    </Box>
+                </Box>
+
+                <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                    <Box style={{ display: 'flex', flexDirection: 'row', gap: 16 }}>
+                        <Box style={{ flex: 1, height: 140, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '14px 18px', display: 'flex', flexDirection: 'column' }}>
+                            <Text style={{ fontSize: 14, color: '#1E4FA8' }}>粗势 A*（精确）· 热态</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 38, fontWeight: 'bold', color: '#1E4FA8', lineHeight: 1.25, marginTop: 4 }}>10.23 s</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#1A2230' }}>2.20× · gap 0（与 Dijkstra 一致）</Text>
+                        </Box>
+                        <Box style={{ flex: 1, height: 140, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '14px 18px', display: 'flex', flexDirection: 'column' }}>
+                            <Text style={{ fontSize: 14, color: '#4A5568' }}>VMamba 桥接 · GPU（对照）</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 38, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.25, marginTop: 4 }}>17.58 s</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 14, color: '#1A2230' }}>1.30× · gap 0.848%（含 5–6 s 冷启动）</Text>
+                        </Box>
+                    </Box>
+
+                    <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start' }}>
+                            <Text style={{ fontSize: 14, color: '#1E4FA8', width: 76, lineHeight: 1.6 }}>数据</Text>
+                            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6 }}>D:/pku/gis/cost2.tif，2004×2004，5 m 分辨率，EPSG:32650，成本值 1–96</Text>
+                        </Box>
+                        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start' }}>
+                            <Text style={{ fontSize: 14, color: '#1E4FA8', width: 76, lineHeight: 1.6 }}>端点</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#1A2230', lineHeight: 1.6 }}>(425952.5, 4431107.5) → (433967.5, 4423092.5)，1 对起终点</Text>
+                        </Box>
+                        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start' }}>
+                            <Text style={{ fontSize: 14, color: '#1E4FA8', width: 76, lineHeight: 1.6 }}>产物</Text>
+                            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6 }}>cost2_coarse_path.png（路径图）与 .gpkg（矢量），可复核成本与轨迹</Text>
+                        </Box>
+                        <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start' }}>
+                            <Text style={{ fontSize: 14, color: '#1E4FA8', width: 76, lineHeight: 1.6 }}>读法</Text>
+                            <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6 }}>该图上模型模式明显更慢，主要是桥接冷启动与重加权边表开销</Text>
+                        </Box>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '10px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    实跑确认：成本口径、坐标与出图链路均已打通；早期 cost2 对照中的模型耗时不具代表性，下一页用同引擎同轮扫描重新评估。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：runs/v3_cost2_check/（bench_cost2.py、check_cost2_qgis.py、render_path.py）；与第 9 页同属 cost2 数据但为不同计时轮次</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>08</Text>
+        </Box>
+    </Box>
+</Slide>

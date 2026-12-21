@@ -1,0 +1,91 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>02 · 原理与精确性</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    块松弛粗图给出可采纳势，细图 A* 成本与 Dijkstra 逐位一致
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>VM-LCP V3 · 2026-12-21</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 18, paddingBottom: 10 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'stretch' }}>
+                <Box style={{ width: 212, height: 204, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '16px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>01</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#0E3F8C', marginTop: 8 }}>原仓库边表</Text>
+                    <Text style={{ fontSize: 14.5, color: '#4A5568', lineHeight: 1.6, marginTop: 8 }}>像元中心 8 邻域；边权 0.5(c_u+c_v)·hypot；斜向禁穿角，仅有限值可通行。</Text>
+                </Box>
+                <Box style={{ width: 20, height: 204, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 20, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ width: 212, height: 204, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '16px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>02</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#0E3F8C', marginTop: 8 }}>b2 块松弛粗图</Text>
+                    <Text style={{ fontSize: 14.5, color: '#4A5568', lineHeight: 1.6, marginTop: 8 }}>块内移动免费；粗边权取跨块细边的最小值，天然是原图成本的下界。</Text>
+                </Box>
+                <Box style={{ width: 20, height: 204, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 20, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ width: 212, height: 204, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '16px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>03</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#0E3F8C', marginTop: 8 }}>多出口粗势</Text>
+                    <Text style={{ fontSize: 14.5, color: '#4A5568', lineHeight: 1.6, marginTop: 8 }}>h(block)=min_t d_coarse，多出口取最小；admissible 且 consistent。</Text>
+                </Box>
+                <Box style={{ width: 20, height: 204, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 20, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ width: 212, height: 204, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '16px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>04</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#0E3F8C', marginTop: 8 }}>细图 A*</Text>
+                    <Text style={{ fontSize: 14.5, color: '#4A5568', lineHeight: 1.6, marginTop: 8 }}>f = g + h，全程用原边表逐边累加，不重写成本；堆键带平局规则。</Text>
+                </Box>
+                <Box style={{ width: 20, height: 204, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 20, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ width: 212, height: 204, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '16px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>05</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 19, fontWeight: 'bold', color: '#0E3F8C', marginTop: 8 }}>PathResult</Text>
+                    <Text style={{ fontSize: 14.5, color: '#4A5568', lineHeight: 1.6, marginTop: 8 }}>成本与 Dijkstra 一致（gap = 0）；输出路径、成本、展开数，可导出 GPKG。</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 20 }}>
+                <Box style={{ flex: 1, height: 172, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '14px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>精确性验证</Text>
+                    <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6, marginTop: 6 }}>
+                        新增 16+3 项测试：随机栅格与真实 5 组 cases 均与 Dijkstra 逐位一致，覆盖多入口出口、离中心端点与回退路径。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', marginTop: 'auto' }}>gap = 0 · 全量通过</Text>
+                </Box>
+                <Box style={{ flex: 1, height: 172, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '14px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>有界加权模式</Text>
+                    <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6, marginTop: 6 }}>
+                        weight = 1+ε 时保证 C* ≤ C ≤ (1+ε)C*，单遍完成；ε=2% 窗口 2.26×、cost2 2.32×，实测 gap ≤ 0.1%。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', marginTop: 'auto' }}>无模型有界基线</Text>
+                </Box>
+                <Box style={{ flex: 1, height: 172, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '14px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>兼容与回退</Text>
+                    <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6, marginTop: 6 }}>
+                        非单位方向模型或边表不可用时回退原 A* 并标注原因；块大小自动在 b2→b4→b8 中取最细，均保持精确。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', marginTop: 'auto' }}>不改变原求解器默认行为</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '10px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    关键点：粗边权是细边的最小值下界，势由粗图最短路给出，从不过估——所以加速与最优性可以同时成立。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：adaptive_lcp/core/solver/coarse_astar.py、test_coarse_astar.py；原仓库 pytest 55 passed</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>05</Text>
+        </Box>
+    </Box>
+</Slide>
