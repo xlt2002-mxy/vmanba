@@ -186,13 +186,31 @@ python -m vmlcp.cli benchmark --data data/pilot --checkpoint runs/v1/best.pt --o
    热态 10.23 s（2.20×，gap 0），VMamba 桥接 GPU 17.58 s（gap 0.85%，1.30×）；
    501²–4008² 尺度扫描（0.25M–16M 像元，面积 64×）**未出现模型反超**：VMamba/粗势 A* 热态
    耗时比 0.97–1.02，VMamba gap 0.12%–1.95%，粗势 A* 全尺度精确。详见
-   `尺度扫描_模型引导vs粗势A星_2026-12-21.md`。注意 `astar._MAX_TABLE_BYTES=400 MB`
-   限制最大约 2560²（6,553,600 像元），更大影像粗势 A* 会回退到原 A*、VMamba 回退到
-   vmlcp 参考搜索；4008² 需放宽上限或分块/多级粗图。
+   `尺度扫描_模型引导vs粗势A星_2026-12-21.md`。（该轮测于旧上限 400 MB 之下，4008² 需临时放宽；
+   新默认上限与 4008² 开箱结果见第 5 条。）
+
+4. **带证书的模型引导**（2026-12-21，`certified_guided.py`，solver 名 `certified_guided`）：
+   phase 1 模型引导给出可行上界 UB，phase 2 在原成本边表上跑精确 A*（admissible 粗势）并剪掉
+   `f > UB/(1+ε)`，给出 `(UB, LB)` 证书（`(UB−LB)/LB ≤ ε`，ε=0 即精确）；`mode="tie_break"`
+   只让模型概率参与等 f 排序（结果精确）。实测证书 530/530 条成立（`LB ≤ C* ≤ UB`、
+   `gap ≤ cert_gap ≤ ε`），但**不比无模型粗势 A* 快**：100 窗口 0.88–0.93×、真实 5 图
+   0.83–0.87×、cost2 1.19–1.34×，而粗势 A* 2.20×/1.69×/2.35×、加权粗势 ε=2%
+   2.26×/1.68×/2.32×；tie-break 几乎不改变展开（16/100 窗口少 1–2 个节点，平均 −0.05%）。
+   详见 `带证书的模型引导_2026-12-21.md`。
+
+5. **大图支持**（2026-12-21）：`astar.max_table_bytes()` 默认 1 GiB（`LCP_MAX_TABLE_MB` 覆盖），
+   4008²（980.5 MiB）与 4096²（1024 MiB）边表开箱可用；粗势 A* 与引导搜索改为扁平数组
+   （`g/parent/done`），4008² 省下数 GB 内存、热态 82.71→69.17 s（约 16%）；`auto_block_size`
+   按粗节点预算（默认 800 万，`LCP_COARSE_MAX_NODES` 覆盖）在 b2→b4→b8 中取最细块，4008² 仍用 b2
+   （块扫描：b2 冷 72.3 s/热 65.9 s 优于 b4 75.8/72.9、b8 72.8/70.7，全部精确）。
+   4008t 默认开箱：粗势 A* 冷 75.60 s / 热 69.17 s（2.04×，gap 0），VMamba 热 70.28 s（gap 1.27%）；
+   5120² 边表 1600 MiB，需 `LCP_MAX_TABLE_MB=2048`：粗势 A* 冷 138.77 s / 热 126.89 s（精确），
+   VMamba 热 134.32 s（gap 0.54%）。详见 `大图支持_边表上限与自适应粗势_2026-12-21.md`。
 
 路线 B 同引擎基线脚本：`adaptive_lcp/scripts/benchmark_solvers.py`（对比 Dijkstra / A* /
-粗势 A* / 加权 A* ε 网格 / VMamba，输出逐例 CSV 与 summary JSON），并新增
-`WeightedAStarSolver`（有界加权 A*）作无模型近似基线。
+粗势 A* / 加权 A* / 加权粗势 `coarse_w_*` / VMamba / `certified_*` / `tie_break`，
+输出逐例 CSV 与 summary JSON；支持 `--entries/--exits` 单对任意栅格），并新增
+`WeightedAStarSolver`（有界加权 A*）与 `CoarseAStarSolver(weight=1+ε)` 作无模型有界基线。
 搜索/标签/验证已共享同一边成本（search.neighbors/graph）；有向图反向标签使用转置图。
 若方向性成本可能低于当前单位成本下界，应重新证明启发式合法性或使用零启发式。
 不要把模型概率写回原始成本。

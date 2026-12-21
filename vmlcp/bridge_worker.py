@@ -20,6 +20,7 @@ Request JSON::
       "device": "auto" | "cuda" | "cpu" | null,
       "dx": 10.0, "dy": 10.0,            # absolute pixel spacing
       "max_dim": 128,
+      "block": 2,
       "pairs": [[[sr, sc], [tr, tc]], ...]
     }
 
@@ -101,6 +102,7 @@ def _run(req: dict, t_start: float) -> dict:
     dx = abs(float(req.get("dx", 1.0)))
     dy = abs(float(req.get("dy", 1.0)))
     max_dim = max(1, int(req.get("max_dim") or 128))
+    block = max(1, int(req.get("block") or 2))
     factor = max(1, int(math.ceil(max(c.shape) / max_dim)))
 
     pairs = [(tuple(int(v) for v in s), tuple(int(v) for v in t))
@@ -121,7 +123,7 @@ def _run(req: dict, t_start: float) -> dict:
             infer_ms += (time.perf_counter() - ti0) * 1000.0
 
             tc0 = time.perf_counter()
-            hmap = coarse.potential(c, t, (dy, dx), 2)
+            hmap = coarse.potential(c, t, (dy, dx), block)
             coarse_ms += (time.perf_counter() - tc0) * 1000.0
 
             arrays[f"prob_{i}"] = np.ascontiguousarray(prob)
@@ -134,6 +136,7 @@ def _run(req: dict, t_start: float) -> dict:
         "device": str(dev),
         "scan_backend": scan_backend,
         "factor": factor,
+        "block": block,
         "pairs": out_pairs,
         "timings_ms": {
             "load": round(load_ms, 2),
