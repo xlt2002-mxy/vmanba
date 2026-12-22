@@ -1,0 +1,121 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>02 · 输入、监督与训练</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    学习目标为 5% 近最优走廊：7 通道统计特征 + 多尺度聚合
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>E5 / seed_42 为默认权重</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 16, paddingBottom: 8 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 244 }}>
+                <Box style={{ flex: 1.08, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>输入：7 通道 + 整数倍统计聚合</Text>
+                    <Box style={{ display: 'flex', flexDirection: 'row', gap: 8, marginTop: 10 }}>
+                        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '7px 4px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>mean</Text>
+                            <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 1 }}>均值</Text>
+                        </Box>
+                        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '7px 4px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>min</Text>
+                            <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 1 }}>最小</Text>
+                        </Box>
+                        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '7px 4px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>max</Text>
+                            <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 1 }}>最大</Text>
+                        </Box>
+                        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '7px 4px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>std</Text>
+                            <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 1 }}>标准差</Text>
+                        </Box>
+                        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '7px 4px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>obstacle</Text>
+                            <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 1 }}>障碍比例</Text>
+                        </Box>
+                        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '7px 4px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>start</Text>
+                            <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 1 }}>起点</Text>
+                        </Box>
+                        <Box style={{ flex: 1, background: '#F0F5FC', borderRadius: 8, padding: '7px 4px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>goal</Text>
+                            <Text style={{ fontSize: 12, color: '#4A5568', marginTop: 1 }}>终点</Text>
+                        </Box>
+                    </Box>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 10 }}>
+                        训练窗口 64 / 128 / 256（受象限 167 截断），聚合倍数 1 / 2 / 4；归一化尺度只用训练区拟合。
+                    </Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>
+                        推理按整数倍统计聚合压到 max_dim ≤128，再把粗尺度概率双线性投影回原分辨率。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 13.5, fontWeight: 'bold', color: '#1E4FA8', marginTop: 'auto' }}>输入恒定 ≤128² → 推理耗时与整图面积解耦</Text>
+                </Box>
+                <Box style={{ flex: 0.92, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>监督信号：走廊而非单一路径</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 9 }}>
+                        标签由窗口内双向累计成本场生成：取距最优 5% 以内的像元为近最优走廊，再最大池化到粗尺度。
+                    </Text>
+                    <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '8px 12px', marginTop: 9 }}>
+                        <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.5 }}>
+                            损失 = 加权 BCE（正样本少）+ Dice + 障碍惩罚；按验证损失选 best.pt，测试集仅训练后评估。
+                        </Text>
+                    </Box>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.5, marginTop: 6 }}>
+                        走廊比单条路径更宽，给搜索留绕行余地；p 是走廊置信度，不是最优路径概率。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 13.5, fontWeight: 'bold', color: '#1E4FA8', marginTop: 'auto' }}>输出 1 通道概率图，与输入同尺寸</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 198 }}>
+                <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>训练与数据增强（E0–E5 × 3 seeds）</Text>
+                    <Box style={{ display: 'flex', flexDirection: 'row', marginTop: 8 }}>
+                        <Box style={{ flex: 1 }}><Text style={{ fontFamily: 'Arial', fontSize: 20, fontWeight: 'bold', color: '#1E4FA8' }}>width 48</Text><Text style={{ fontSize: 13, color: '#4A5568' }}>state 8 · batch 4</Text></Box>
+                        <Box style={{ flex: 1 }}><Text style={{ fontFamily: 'Arial', fontSize: 20, fontWeight: 'bold', color: '#1E4FA8' }}>50 epochs</Text><Text style={{ fontSize: 13, color: '#4A5568' }}>lr 默认 · 3 seeds</Text></Box>
+                        <Box style={{ flex: 1 }}><Text style={{ fontFamily: 'Arial', fontSize: 20, fontWeight: 'bold', color: '#1E4FA8' }}>6 × 3 = 18</Text><Text style={{ fontSize: 13, color: '#4A5568' }}>E0–E5 × 42/43/44</Text></Box>
+                    </Box>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 8 }}>
+                        增强含 D4 几何、空间扰动、结构障碍与 100% 合成图；每组 3000 训练样本，25200 条审计全部通过。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 13, fontWeight: 'bold', color: '#1E4FA8', marginTop: 'auto' }}>默认权重：runs/e0_e5_n3000_fused/E5/seed_42/best.pt</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>分割指标（3 seeds 均值）</Text>
+                    <Box style={{ display: 'flex', flexDirection: 'row', marginTop: 10 }}>
+                        <Box style={{ flex: 1.1 }}>
+                            <Text style={{ fontSize: 13, color: '#4A5568' }}>Dice · E5</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 28, fontWeight: 'bold', color: '#1E4FA8' }}>0.5430</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 12.5, color: '#4A5568' }}>±0.0157（E0 0.4820）</Text>
+                        </Box>
+                        <Box style={{ flex: 0.9 }}>
+                            <Text style={{ fontSize: 13, color: '#4A5568' }}>AUC · E5</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 28, fontWeight: 'bold', color: '#1E4FA8' }}>0.9242</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 12.5, color: '#4A5568' }}>±0.0132（E0 0.8856）</Text>
+                        </Box>
+                        <Box style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 13, color: '#4A5568' }}>Recall · E5</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 28, fontWeight: 'bold', color: '#1E4FA8' }}>0.620</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 12.5, color: '#4A5568' }}>Precision@0.5 0.485</Text>
+                        </Box>
+                    </Box>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5, marginTop: 'auto' }}>E5（纯合成）在 n=3000 规模下最优；仍为单张 334² 影像四象限切分，不能证明跨区域泛化。</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '10px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15.5, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    实现要点：训练与推理使用同一聚合 / 归一化规则；任何尺度都先归一到 ≤128²，避免大图把推理时间拖成瓶颈。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：README「数据准备 / 训练」；阶段报告 E0–E5 分割指标表；vmlcp/data.py、vmlcp/ablation.py</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>04</Text>
+        </Box>
+    </Box>
+</Slide>

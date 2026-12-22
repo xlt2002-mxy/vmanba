@@ -1,0 +1,71 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>06 · 搜索与内存工程优化</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    工程优化：数组化搜索、内容哈希缓存、自适应块与 1 GiB 边表上限
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>全部改动保持精确性</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 16, paddingBottom: 8 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 140 }}>
+                <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>01 · 扁平数组搜索状态</Text>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>
+                        g（float64，H·W）、parent（int32，H·W）、done（bytearray）取代 Python dict / set；堆仍用元组。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#1E4FA8', fontWeight: 'bold', marginTop: 'auto' }}>4008² 热态 82.71 → 69.17 s（−16%），省数 GB 内存</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>02 · 按内容哈希缓存粗图与势</Text>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>
+                        键 = 成本字节 blake2b + 形状 + 像素尺寸 + 块大小；势键再加目标块；各最多 16 项，换图自动失效。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#1E4FA8', fontWeight: 'bold', marginTop: 'auto' }}>4008² 粗势冷 7.06 s → 热 0.24 s</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 140 }}>
+                <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>03 · 自适应块大小</Text>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>
+                        按粗节点预算（默认 800 万，LCP_COARSE_MAX_NODES）在 b2→b4→b8… 取最细；4008² 上 b2/b4/b8 热态 65.90 / 72.93 / 70.70 s，自动选 b2。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#1E4FA8', fontWeight: 'bold', marginTop: 'auto' }}>≤5656² 用 b2，6000² 用 b4；任何 b 都精确</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>04 · 大图边表上限</Text>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>
+                        边表 = H·W·8 邻域·8 B；默认 1 GiB（LCP_MAX_TABLE_MB 覆盖）：4008² 980.5 MiB、4096² 1024.0 MiB 可用；5120² 1600 MiB 需设 2048。
+                    </Text>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 13, color: '#1E4FA8', fontWeight: 'bold', marginTop: 'auto' }}>超限自动回退原 A*，message 标注原因</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '11px 18px', height: 72 }}>
+                <Text style={{ fontFamily: 'Arial', fontSize: 26, fontWeight: 'bold', color: '#1E4FA8', width: 130 }}>1 + ε</Text>
+                <Box style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15.5, fontWeight: 'bold', color: '#0E3F8C' }}>无模型有界加速：CoarseAStarSolver(weight = 1 + ε)</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5, marginTop: 3 }}>
+                        f = g + (1+ε)·h 单遍完成，保证 C* ≤ C ≤ (1+ε)C*；ε=2% 时 100 窗口 2.26×、cost2 2.32×，实测 gap ≤0.1%（大规模实验见证书报告）。
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '9px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    这些优化不改变解（加权项除外且带误差界），因此大图与交互场景可放心作为精确路径的默认加速层。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：大图支持_边表上限与自适应粗势_2026-12-21.md；coarse_astar.py、astar.py、benchmark_solvers.py</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>10</Text>
+        </Box>
+    </Box>
+</Slide>

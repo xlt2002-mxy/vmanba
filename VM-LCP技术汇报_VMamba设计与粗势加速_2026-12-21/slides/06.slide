@@ -1,0 +1,113 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>03 · QGIS 部署与外部桥接</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    QGIS 端不装 torch：推理与粗势交给外部解释器，搜索留在 QGIS 进程
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>QGIS 3.44.16 自带 Python 3.12</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 14, paddingBottom: 8 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'stretch', height: 162 }}>
+                <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>QGIS 侧</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>插件调用 solve()</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>检测本地无 torch → 自动走桥接；批量收集所有入口 × 出口</Text>
+                </Box>
+                <Box style={{ width: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 17, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>临时目录</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>请求落盘</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>cost.npy + request.json；避免 Windows 管道编码问题</Text>
+                </Box>
+                <Box style={{ width: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 17, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1.15, background: '#0E3F8C', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#C6D8F0' }}>外部 Lcvlm 解释器</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#FFFFFF', marginTop: 4 }}>bridge_worker</Text>
+                    <Text style={{ fontSize: 13, color: '#C6D8F0', lineHeight: 1.55, marginTop: 6 }}>加载 ckpt → 推理 prob → b2 粗势 hmap → out.npz</Text>
+                </Box>
+                <Box style={{ width: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 17, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>QGIS 进程内</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>重加权 + 引导 A*</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>numpy 读回 prob / hmap，按原边表搜索并用 segment_cost 计费</Text>
+                </Box>
+                <Box style={{ width: 18, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 17, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>输出</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>PathResult</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>路径图层 + 成本；message 标注 backend(device, scan)</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 244 }}>
+                <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>切分原则与设备策略</Text>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 8 }}>
+                        <Text style={{ fontSize: 13.2, fontWeight: 'bold', color: '#1E4FA8', width: 84 }}>依赖边界</Text>
+                        <Text style={{ flex: 1, fontSize: 13.2, color: '#4A5568', lineHeight: 1.48 }}>QGIS 端只依赖 numpy / scipy；torch、mamba_ssm、rasterio 留在外部环境</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 7 }}>
+                        <Text style={{ fontSize: 13.2, fontWeight: 'bold', color: '#1E4FA8', width: 84 }}>环境隔离</Text>
+                        <Text style={{ flex: 1, fontSize: 13.2, color: '#4A5568', lineHeight: 1.48 }}>子进程清除 PYTHONHOME / PYTHONEXECUTABLE，PYTHONPATH 指向项目；带 CREATE_NO_WINDOW</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 7 }}>
+                        <Text style={{ fontSize: 13.2, fontWeight: 'bold', color: '#1E4FA8', width: 84 }}>设备选择</Text>
+                        <Text style={{ flex: 1, fontSize: 13.2, color: '#4A5568', lineHeight: 1.48 }}>VMLCP_DEVICE=cuda 用融合算子；cpu 自动切 reference_scan，绕开 CUDA-only 核</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 7 }}>
+                        <Text style={{ fontSize: 13.2, fontWeight: 'bold', color: '#1E4FA8', width: 84 }}>配置入口</Text>
+                        <Text style={{ flex: 1, fontSize: 13.2, color: '#4A5568', lineHeight: 1.48 }}>VMLCP_BRIDGE=auto（默认）/ 1 / 0；bridge_config.json 指定解释器</Text>
+                    </Box>
+                </Box>
+
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '12px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>实测：QGIS 3.44.16 offscreen，cost.tif 第 1 例</Text>
+                    <Box style={{ display: 'flex', flexDirection: 'row', marginTop: 10 }}>
+                        <Box style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 12.5, color: '#4A5568' }}>粗势 A*（无模型）</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#1E4FA8' }}>193.2 ms</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 12.5, color: '#4A5568' }}>1.69× · 5/5 精确</Text>
+                        </Box>
+                        <Box style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 12.5, color: '#4A5568' }}>桥接 · GPU 冷启动</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>6.21 s</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 12.5, color: '#4A5568' }}>成本 111059.360</Text>
+                        </Box>
+                        <Box style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 12.5, color: '#4A5568' }}>桥接 · CPU 冷启动</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>5.27 s</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 12.5, color: '#4A5568' }}>成本一致 · scan=reference</Text>
+                        </Box>
+                    </Box>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.55, marginTop: 'auto' }}>
+                        冷启动 5–6 s 主要来自解释器启动、torch 导入与 CUDA 初始化（sync≈5.9 s），其中 worker 内 load+infer≈0.9 s、导航空搜索仅 0.3–0.5 s。
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '9px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    当前代价：每次交互约 5–6 s 冷启动；常驻 worker 复用解释器可摊薄，尚未实现。设备目前由环境变量选择，界面下拉框待补。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：QGIS外部环境桥接_VMLCP_2026-12-21.md；bridge_worker.py；QGIS 3.44.16 目录联接 + QGIS3.ini 启用插件</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>06</Text>
+        </Box>
+    </Box>
+</Slide>

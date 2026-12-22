@@ -1,0 +1,75 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>08 · 结论与下一步</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    结论：模型接入补齐平台能力，粗势 A* 承担实际加速
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>VM-LCP · 技术汇报</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 14, paddingBottom: 6 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 456 }}>
+                <Box style={{ flex: 1.32, display: 'flex', flexDirection: 'column', gap: 11 }}>
+                    <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 20px', display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16.5, fontWeight: 'bold', color: '#0E3F8C' }}>01 · 轻量 VMamba：从零实现并接入原仓库</Text>
+                        <Text style={{ fontSize: 14.2, color: '#4A5568', lineHeight: 1.62, marginTop: 6 }}>
+                            自实现两阶段 VSS 编码–解码主干（7 通道成本特征 → 走廊概率 p，约 33 万参数），以 solver=vmamba 注册进原仓库；QGIS 经外部桥接零 torch 部署，推理侧单次 5.47 → 2.05 ms。
+                        </Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '13px 20px', display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16.5, fontWeight: 'bold', color: '#0E3F8C' }}>02 · 粗势 A*：正式精确求解器与计算优化</Text>
+                        <Text style={{ fontSize: 14.2, color: '#4A5568', lineHeight: 1.62, marginTop: 6 }}>
+                            b2 块松弛用跨块最小边权构造可采纳且一致的势，A* 单遍完成、成本与 Dijkstra 逐位一致；展开 7,538 → 3,234，窗口 2.14×、真实全图 1.62×、4008² 2.04×，gap 恒 0。
+                        </Text>
+                    </Box>
+                    <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '13px 20px', display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 16.5, fontWeight: 'bold', color: '#0E3F8C' }}>03 · 搜索与内存工程：让大图开箱可用</Text>
+                        <Text style={{ fontSize: 14.2, color: '#4A5568', lineHeight: 1.62, marginTop: 6 }}>
+                            扁平数组状态、内容哈希缓存、自适应块（b2→b4→b8）与默认 1 GiB 边表上限，把 4008² 做到 69.17 s、5120² 做到 126.89 s；有界加权 ε=2% 可进一步到 2.26×/2.32×，gap 不超过 0.1%。
+                        </Text>
+                    </Box>
+                </Box>
+
+                <Box style={{ flex: 1, background: '#0E3F8C', borderRadius: 12, padding: '16px 22px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>下一步建议（按优先级）</Text>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 13 }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#9CC3FF', width: 30 }}>01</Text>
+                        <Text style={{ flex: 1, fontSize: 14, color: '#E8EFF8', lineHeight: 1.52 }}>默认层｜把粗势 A* 设为精确默认加速；有界加权作为可选更快档，并输出误差上界。</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 13 }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#9CC3FF', width: 30 }}>02</Text>
+                        <Text style={{ flex: 1, fontSize: 14, color: '#E8EFF8', lineHeight: 1.52 }}>模型线｜补强基线（U-Net / 官方 VMamba / 更大训练集），检验模型是否存在超出粗势的净收益。</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 13 }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#9CC3FF', width: 30 }}>03</Text>
+                        <Text style={{ flex: 1, fontSize: 14, color: '#E8EFF8', lineHeight: 1.52 }}>工程线｜常驻 worker 消掉约 5 s 桥接冷启动；QGIS 对话框增加 GPU / CPU 选择。</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 13 }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#9CC3FF', width: 30 }}>04</Text>
+                        <Text style={{ flex: 1, fontSize: 14, color: '#E8EFF8', lineHeight: 1.52 }}>论文线｜若模型仍无净收益，主线写“精确粗势 + 工程优化”，模型作为消融与平台能力呈现。</Text>
+                    </Box>
+                    <Box style={{ marginTop: 'auto', background: '#1E4FA8', borderRadius: 8, padding: '10px 14px' }}>
+                        <Text style={{ fontSize: 13.5, color: '#FFFFFF', lineHeight: 1.52 }}>
+                            原则：加速要么免费保持精确（粗势 A*），要么给出可证明误差界（有界加权）；模型始终是可选层，不改变原仓库成本口径。
+                        </Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '9px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14.5, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    当前状态：原仓库 55 项测试通过；QGIS 3.44.16 插件加载与 offscreen 全流程实测通过；vmamba-adapter（b0aab00）与 v3（720ddbc）均已提交本地，待推送。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 7 }}>
+            <Text style={{ fontSize: 12.5, color: '#4A5568' }}>来源：本目录各专题报告（粗势求解器、QGIS 桥接、尺度扫描、带证书引导、大图支持）与基准 JSON</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>12</Text>
+        </Box>
+    </Box>
+</Slide>

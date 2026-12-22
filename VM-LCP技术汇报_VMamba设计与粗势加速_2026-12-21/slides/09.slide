@@ -1,0 +1,102 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>06 · 粗势 A* 的加速来源</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    更强下界直接减少展开：7,538 → 3,234 节点，30.30 → 11.59 ms
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>原仓库同引擎 · 100 个 E5 测试窗口</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 16, paddingBottom: 8 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 312 }}>
+                <Box style={{ flex: 1.15, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '16px 22px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>同轮实测：耗时中位（ms，括号内为展开数）</Text>
+
+                    <Box style={{ marginTop: 16 }}>
+                        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#1A2230' }}>Dijkstra</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#4A5568' }}>30.30 ms · 展开 7,538 · 1.00×</Text>
+                        </Box>
+                        <Box style={{ width: '100%', height: 24, background: '#EEF2F7', borderRadius: 5, marginTop: 5 }}>
+                            <Box style={{ width: '100%', height: 24, background: '#9FB6D9', borderRadius: 5 }} />
+                        </Box>
+                    </Box>
+
+                    <Box style={{ marginTop: 16 }}>
+                        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#1A2230' }}>原 A*（欧氏启发）</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#4A5568' }}>25.71 ms · 展开 6,103 · 1.02×</Text>
+                        </Box>
+                        <Box style={{ width: '100%', height: 24, background: '#EEF2F7', borderRadius: 5, marginTop: 5 }}>
+                            <Box style={{ width: '84.9%', height: 24, background: '#9FB6D9', borderRadius: 5 }} />
+                        </Box>
+                    </Box>
+
+                    <Box style={{ marginTop: 16 }}>
+                        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>粗势 A*（b2，无模型）</Text>
+                            <Text style={{ fontFamily: 'Arial', fontSize: 15, fontWeight: 'bold', color: '#1E4FA8' }}>11.59 ms · 展开 3,234 · 2.14×</Text>
+                        </Box>
+                        <Box style={{ width: '100%', height: 24, background: '#EEF2F7', borderRadius: 5, marginTop: 5 }}>
+                            <Box style={{ width: '38.3%', height: 24, background: '#1E4FA8', borderRadius: 5 }} />
+                        </Box>
+                    </Box>
+
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5, marginTop: 'auto' }}>
+                        口径：每个案例每个方法 3 次取最小值，warm-up 在计量外；成本 gap 三者均为 0。展开数下降 57%，耗时下降 62%。
+                    </Text>
+                </Box>
+
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '16px 20px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>为什么差这么多：启发式的信息量</Text>
+                    <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '8px 12px', marginTop: 8 }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#4A5568' }}>欧氏启发：几乎不剪枝</Text>
+                        <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.5, marginTop: 3 }}>
+                            真实路径单位长度成本约 15–20，而 mincost 常为 1；h 远低于剩余真实代价，A* 接近退化为 Dijkstra。
+                        </Text>
+                    </Box>
+                    <Box style={{ background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 8, padding: '8px 12px', marginTop: 8 }}>
+                        <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>b2 粗势：贴近真实代价的下界</Text>
+                        <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.5, marginTop: 3 }}>
+                            块内免费 + 跨块最小边权，实测 h(s)/C* ≈ 0.52–0.56；搜索只展开 f &lt; C* 的节点，且单遍完成、无预搜索。
+                        </Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', marginTop: 'auto' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 24, fontWeight: 'bold', color: '#1E4FA8', width: 144 }}>0.52–0.56</Text>
+                        <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5 }}>起点处粗势 / 真实最优成本；<br />欧氏势通常只有 0.05–0.1 量级</Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 86 }}>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 26, fontWeight: 'bold', color: '#1E4FA8', width: 96 }}>−57%</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5 }}>展开节点（7,538 → 3,234）</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 26, fontWeight: 'bold', color: '#1E4FA8', width: 96 }}>−62%</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5 }}>耗时（30.30 → 11.59 ms）</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 16px', display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', width: 146 }}>1.62–2.35×</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5 }}>真实全图 / cost2 / 4008² 同向成立</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '9px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    所有增益来自更紧的可采纳下界，不需要模型或额外搜索；粗图自身只在冷态时花毫秒级构建，热态命中缓存即可复用。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：runs/v3_gis_coarse/windows100_summary.json；h(s)/C* 来自 V3 阶段报告 P0；粗势 A* 与 Dijkstra 同轮配对计时</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>09</Text>
+        </Box>
+    </Box>
+</Slide>

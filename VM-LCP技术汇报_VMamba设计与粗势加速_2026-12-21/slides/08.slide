@@ -1,0 +1,104 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>05 · 粗势 A* 原理与精确性</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    块松弛粗图：跨块最小边权给出可采纳势，A* 单遍仍得最优解
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>coarse_astar.py · solver 名 coarse_astar</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 16, paddingBottom: 8 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'stretch', height: 196 }}>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9' }}>01</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 5 }}>b×b 分块</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 6 }}>b=2 时每 2×2 像元为一个粗节点；块内移动在粗图中视为免费。</Text>
+                </Box>
+                <Box style={{ width: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 20, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9' }}>02</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 5 }}>跨块最小边权</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 6 }}>W(A,B) 取所有 A↔B 细边权的最小值；边权公式、禁切角与 NoData 规则全部继承细图。</Text>
+                </Box>
+                <Box style={{ width: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 20, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9' }}>03</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 5 }}>反向最短路得势</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 6 }}>在粗图反向跑一次 Dijkstra，得各块到目标块的距离；h(v) = min_t d_coarse(B(v), B(t))。</Text>
+                </Box>
+                <Box style={{ width: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 20, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9' }}>04</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 5 }}>可采纳 + 一致</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 6 }}>任意细路径投影到粗图成本不增 → h ≤ C*；三角不等式保证 consistent，f 沿路径不下降。</Text>
+                </Box>
+                <Box style={{ width: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 20, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#E8EFF8', border: '1px solid #C6D8F0', borderRadius: 10, padding: '12px 14px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9' }}>05</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 5 }}>细图 A* 求解</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 6 }}>在原仓库边表上 f = g + h 搜索；弹出目标即最优，成本与 Dijkstra 逐位一致。</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 242 }}>
+                <Box style={{ flex: 1.15, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '14px 20px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>为什么 h 从不过估：三行证明</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 9 }}>
+                        1. 任取一条细路径，把它依次经过的块写下来，得到粗图上的一条游走。
+                    </Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>
+                        2. 块内移动在粗图中免费（丢弃不增成本）；每次跨块时，粗边权 W 是该对块间所有细边的最小值，因此 W ≤ 实际跨块细边权。
+                    </Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>
+                        3. 所以粗游走成本 ≤ 细路径成本；对到目标的粗最短路取最小，得 h(v) ≤ 任意 v→t 细路径成本，即 h(v) ≤ C*(v)。
+                    </Text>
+                    <Box style={{ background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 8, padding: '8px 12px', marginTop: 'auto' }}>
+                        <Text style={{ fontFamily: 'Arial', fontSize: 13.5, fontWeight: 'bold', color: '#0E3F8C' }}>一致性：h(u) ≤ W(Bu,Bv) + h(v) ≤ w(u,v) + h(v)，同块时 h(u)=h(v) ≤ w(u,v)+h(v)</Text>
+                    </Box>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '12px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>工程实现与精确性验证</Text>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 8 }}>
+                        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1E4FA8', width: 88 }}>粗图求解</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: '#4A5568', lineHeight: 1.48 }}>scipy 稀疏反向 Dijkstra；缺 scipy 时自动退回 heapq 版本，结果逐元素一致</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 6 }}>
+                        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1E4FA8', width: 88 }}>多出口</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: '#4A5568', lineHeight: 1.48 }}>对每个目标块分别求势后取最小值，仍保持 admissible / consistent</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 6 }}>
+                        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1E4FA8', width: 88 }}>缓存</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: '#4A5568', lineHeight: 1.48 }}>粗图按成本字节 + 形状 + 像素尺寸 + 块大小哈希；势按 (图, 目标块)，各最多 16 项</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', marginTop: 6 }}>
+                        <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#1E4FA8', width: 88 }}>验证</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: '#4A5568', lineHeight: 1.48 }}>随机栅格（含障碍、b=1/2/3/4）与真实 5 组 cases 均与 Dijkstra 逐位一致</Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '9px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    注意：不能用 min-pool 后的成本乘欧氏距离——细路径一步就能跨块，那样会高估；跨块最小边权才是严格下界。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：adaptive_lcp/core/solver/coarse_astar.py、tests/test_coarse_astar.py；vmlcp/coarse_graph.py</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>08</Text>
+        </Box>
+    </Box>
+</Slide>

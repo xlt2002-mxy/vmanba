@@ -1,0 +1,125 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>07 · 同引擎实测汇总</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    跨规模实测：粗势 A* 精确提速 1.6–2.2×，模型引导未体现净收益
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>E5 窗口 · 真实图 · cost2 2004²–5120²</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 14, paddingBottom: 6 }}>
+            <Box style={{ background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 22px', display: 'flex', flexDirection: 'column', height: 332 }}>
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 30, borderBottom: '1px solid #D6DCE5' }}>
+                    <Text style={{ width: 300, fontSize: 13, fontWeight: 'bold', color: '#3D7BD9' }}>数据集 / 规模</Text>
+                    <Text style={{ width: 150, fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>粗势 A*（热态）</Text>
+                    <Text style={{ width: 112, fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>vs Dijkstra</Text>
+                    <Text style={{ width: 84, fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>gap</Text>
+                    <Text style={{ width: 150, fontSize: 13, fontWeight: 'bold', color: '#4A5568' }}>VMamba 引导（热态）</Text>
+                    <Text style={{ width: 112, fontSize: 13, fontWeight: 'bold', color: '#4A5568' }}>vs Dijkstra</Text>
+                    <Text style={{ width: 80, fontSize: 13, fontWeight: 'bold', color: '#4A5568' }}>gap</Text>
+                </Box>
+
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 53, borderBottom: '1px solid #EEF1F5' }}>
+                    <Box style={{ width: 300, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 14.5, fontWeight: 'bold', color: '#1A2230' }}>E5 测试窗口 ×100</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568' }}>167×167 · 随机起终点</Text>
+                    </Box>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>11.59 ms</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>2.14×</Text>
+                    <Text style={{ width: 84, fontFamily: 'Arial', fontSize: 15, color: '#4A5568' }}>0</Text>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>15.18 ms</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, color: '#4A5568' }}>1.50×</Text>
+                    <Text style={{ width: 80, fontFamily: 'Arial', fontSize: 15, color: '#B03A36' }}>0.97%</Text>
+                </Box>
+
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 53, borderBottom: '1px solid #EEF1F5' }}>
+                    <Box style={{ width: 300, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 14.5, fontWeight: 'bold', color: '#1A2230' }}>真实全图 ×5</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568' }}>5 组真实栅格案例 · 334×334 全图</Text>
+                    </Box>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>223.44 ms</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>1.62×</Text>
+                    <Text style={{ width: 84, fontFamily: 'Arial', fontSize: 15, color: '#4A5568' }}>0</Text>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>230.13 ms</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, color: '#4A5568' }}>1.60×</Text>
+                    <Text style={{ width: 80, fontFamily: 'Arial', fontSize: 15, color: '#B03A36' }}>3.68%</Text>
+                </Box>
+
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 53, borderBottom: '1px solid #EEF1F5' }}>
+                    <Box style={{ width: 300, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 14.5, fontWeight: 'bold', color: '#1A2230' }}>cost2 2004²（QGIS 桥接）</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568' }}>4.0M 像元 · 单对起终点</Text>
+                    </Box>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>10.23 s</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>2.20×</Text>
+                    <Text style={{ width: 84, fontFamily: 'Arial', fontSize: 15, color: '#4A5568' }}>0</Text>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>17.58 s</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, color: '#4A5568' }}>1.30×</Text>
+                    <Text style={{ width: 80, fontFamily: 'Arial', fontSize: 15, color: '#B03A36' }}>0.85%</Text>
+                </Box>
+
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 53, borderBottom: '1px solid #EEF1F5' }}>
+                    <Box style={{ width: 300, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 14.5, fontWeight: 'bold', color: '#1A2230' }}>cost2 4008²（平铺，默认上限）</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568' }}>16.1M 像元 · 边表 980.5 MiB</Text>
+                    </Box>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>69.17 s</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>2.04×</Text>
+                    <Text style={{ width: 84, fontFamily: 'Arial', fontSize: 15, color: '#4A5568' }}>0</Text>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>70.28 s</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, color: '#4A5568' }}>2.01×</Text>
+                    <Text style={{ width: 80, fontFamily: 'Arial', fontSize: 15, color: '#B03A36' }}>1.27%</Text>
+                </Box>
+
+                <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', height: 53 }}>
+                    <Box style={{ width: 300, display: 'flex', flexDirection: 'column' }}>
+                        <Text style={{ fontSize: 14.5, fontWeight: 'bold', color: '#1A2230' }}>cost2 5120²（平铺，2 GiB 上限）</Text>
+                        <Text style={{ fontSize: 12, color: '#4A5568' }}>26.2M 像元 · 边表 1600 MiB</Text>
+                    </Box>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>126.89 s</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, color: '#6B7280' }}>—</Text>
+                    <Text style={{ width: 84, fontFamily: 'Arial', fontSize: 15, color: '#4A5568' }}>0</Text>
+                    <Text style={{ width: 150, fontFamily: 'Arial', fontSize: 17, fontWeight: 'bold', color: '#1A2230' }}>134.32 s</Text>
+                    <Text style={{ width: 112, fontFamily: 'Arial', fontSize: 17, color: '#6B7280' }}>—</Text>
+                    <Text style={{ width: 80, fontFamily: 'Arial', fontSize: 15, color: '#B03A36' }}>0.54%</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 108 }}>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '11px 16px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>01 · 精度不打折</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5, marginTop: 5 }}>
+                        5 组数据粗势 A* 的成本 gap 全为 0，与 Dijkstra 逐位一致；任何块大小、任何规模都保持精确。
+                    </Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '11px 16px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>02 · 加速可复现</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5, marginTop: 5 }}>
+                        从 167² 窗口到 4008² 大图，粗势 A* 稳定在 1.62–2.20×；纯算法收益，不依赖 GPU 或模型。
+                    </Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '11px 16px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>03 · 模型侧解读</Text>
+                    <Text style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.5, marginTop: 5 }}>
+                        展开数更少但牺牲最优性（gap 0.54–3.68%），推理与重加权开销抵消收益；scale 放大也不翻转。
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '8px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14.5, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    读数：模型把展开从 3,234 降到 2,861（−12%），却付出 3.88 ms 推理与整表重加权；粗势 A* 的收益则来自更强的精确下界。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 7 }}>
+            <Text style={{ fontSize: 12.5, color: '#4A5568' }}>口径：同轮配对计时、热态含缓存命中；cost2 2004² 的 VMamba 走 QGIS 外部桥接（含约 5–6 s 冷启动），5120² 未跑 Dijkstra 故加速比记 “—”；各数据来源不同轮次，非同一进程内同一时刻</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>11</Text>
+        </Box>
+    </Box>
+</Slide>

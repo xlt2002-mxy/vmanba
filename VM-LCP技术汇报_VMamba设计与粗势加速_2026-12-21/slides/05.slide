@@ -1,0 +1,110 @@
+<Slide style={{ width: 1280, height: 720, background: '#FFFFFF', fontFamily: 'Arial', eaFontFamily: '腾讯体 W3', padding: '34px 60px 24px 60px' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 1280, height: 8, background: '#1E4FA8' }} />
+    <Box style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', paddingBottom: 10, borderBottom: '1px solid #D6DCE5' }}>
+            <Box style={{ display: 'flex', flexDirection: 'column' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 14, fontWeight: 'bold', color: '#3D7BD9', letterSpacing: 1.5 }}>03 · 原仓库接入实现</Text>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 28, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4, lineHeight: 1.25 }}>
+                    适配器实现：取概率、重加权原边表、按原口径重算成本
+                </Text>
+            </Box>
+            <Text style={{ fontSize: 14, color: '#4A5568' }}>solver 名 vmamba · 原仓库分支 vmamba-adapter</Text>
+        </Box>
+
+        <Box style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 14, paddingBottom: 8 }}>
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'stretch', height: 172 }}>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 10px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>01</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>求解器入口</Text>
+                    <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.5, marginTop: 5 }}>VMLCPGuidedSolver 继承 Solver；读取栅格、入口/出口与方向模型</Text>
+                </Box>
+                <Box style={{ width: 14, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '10px 10px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>02</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>推理得概率</Text>
+                    <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.5, marginTop: 5 }}>聚合到 ≤128² → 7 通道 → VMamba → 概率 p 投影回 H×W</Text>
+                </Box>
+                <Box style={{ width: 14, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '10px 10px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>03</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>原 8 邻域边表</Text>
+                    <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.5, marginTop: 5 }}>0.5(c_u+c_v)·hypot；斜向禁穿角；仅有限值可通行</Text>
+                </Box>
+                <Box style={{ width: 14, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '10px 10px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>04</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>概率软重加权</Text>
+                    <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.5, marginTop: 5 }}>w' = w·(1+λ(1−p̄))，λ=0.5；w' ≥ w，原粗势仍合法</Text>
+                </Box>
+                <Box style={{ width: 14, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #C6D8F0', borderRadius: 10, padding: '10px 10px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>05</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>粗势引导 A*</Text>
+                    <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.5, marginTop: 5 }}>b2 块松弛粗势作 h，在重加权边表上单遍 A*</Text>
+                </Box>
+                <Box style={{ width: 14, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 15, color: '#3D7BD9' }}>→</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#E8EFF8', border: '1px solid #C6D8F0', borderRadius: 10, padding: '10px 10px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', fontSize: 12.5, fontWeight: 'bold', color: '#3D7BD9' }}>06</Text>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15.5, fontWeight: 'bold', color: '#0E3F8C', marginTop: 4 }}>原口径结果</Text>
+                    <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.5, marginTop: 5 }}>路径拼接后用 segment_cost 按原成本重算，返回 PathResult</Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', gap: 18, height: 218 }}>
+                <Box style={{ flex: 1.05, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '12px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>代码落点与职责</Text>
+                    <Box style={{ display: 'flex', flexDirection: 'row', marginTop: 8 }}>
+                        <Text style={{ width: 240, fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>vmlcp_solver.py</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: '#4A5568' }}>适配器主体：推理、重加权、引导搜索、桥接入口</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', marginTop: 6 }}>
+                        <Text style={{ width: 240, fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>coarse_astar.py</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: '#4A5568' }}>自包含粗图 / 粗势 / 数组化 A*，不依赖 torch</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', marginTop: 6 }}>
+                        <Text style={{ width: 240, fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>registry · selector · dialog</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: '#4A5568' }}>注册 vmamba；QGIS 下拉增「VMamba 引导（近似）」</Text>
+                    </Box>
+                    <Box style={{ display: 'flex', flexDirection: 'row', marginTop: 6 }}>
+                        <Text style={{ width: 240, fontSize: 13, fontWeight: 'bold', color: '#1E4FA8' }}>bridge_worker.py</Text>
+                        <Text style={{ flex: 1, fontSize: 13, color: '#4A5568' }}>外部解释器 worker：读请求，回传概率与粗势</Text>
+                    </Box>
+                    <Text style={{ fontSize: 12.5, color: '#4A5568', lineHeight: 1.5, marginTop: 'auto' }}>测试：原仓库 55 项通过；适配器 10 项（含 5 项桥接）覆盖多入口、离中心端点、非单位方向拒绝与桥接一致性。</Text>
+                </Box>
+                <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #E5E7EB', borderRadius: 10, padding: '12px 18px', display: 'flex', flexDirection: 'column' }}>
+                    <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>实现中的三个关键约束</Text>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 8 }}>
+                        1. 成本口径只认原仓库：路径为入口 + 途经像元中心 + 出口，离中心端点吸附后 enter / tail 段仍用 segment_cost 计费。
+                    </Text>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>
+                        2. 只支持单位方向模型与像元中心 8 邻域；否则明确拒绝或回退原 A*，不悄悄换口径。
+                    </Text>
+                    <Text style={{ fontSize: 13.5, color: '#4A5568', lineHeight: 1.55, marginTop: 6 }}>
+                        3. 近似无证书：重加权后的最短路径不保证原成本最优，message 如实给出 factor、lam、block 与阶段耗时。
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', background: '#E8EFF8', borderRadius: 8, padding: '9px 18px' }}>
+                <Text style={{ fontFamily: 'Arial', eaFontFamily: '腾讯体 W7', fontSize: 15, fontWeight: 'bold', color: '#0E3F8C' }}>
+                    定位：可选近似求解器，不改变原仓库默认行为；导入 registry 不要求 torch，依赖全部懒加载。
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid #E5E7EB', paddingTop: 8 }}>
+            <Text style={{ fontSize: 13, color: '#4A5568' }}>来源：adaptive_lcp/core/solver/vmlcp_solver.py、coarse_astar.py、registry.py、dialog.py；接入原GIS仓库_VMLCP适配器_2026-12-20.md</Text>
+            <Text style={{ fontFamily: 'Arial', fontSize: 14, fontWeight: 'bold', color: '#1E4FA8' }}>05</Text>
+        </Box>
+    </Box>
+</Slide>
